@@ -21,6 +21,7 @@ const categoriesRoutes = require('./routes/categories.routes');
 const productsRoutes = require('./routes/products.routes');
 const brandsRoutes = require('./routes/brands.routes');
 const authRoutes = require('./routes/auth.routes');
+const adminRoutes = require('./routes/admin.routes');
 const notFound = require('./middleware/notFound');
 const errorHandler = require('./middleware/errorHandler');
 
@@ -40,6 +41,7 @@ app.use('/api/categories', categoriesRoutes);
 app.use('/api/products', productsRoutes);
 app.use('/api/brands', brandsRoutes);
 app.use('/api/auth', authRoutes);
+app.use('/api/admin', adminRoutes); // admin only (checked inside the router)
 
 // Unknown API routes return 404 JSON, not the HTML page.
 app.use('/api', notFound);

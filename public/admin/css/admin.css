@@ -3,4 +3,12 @@
   --color-brand: #111827; /* darker header so it is clear you are in the admin panel */
 }
 
+/* A button that looks like a header link (used for "Log out"). */
+.link-button { background: none; border: 0; padding: 0; color: #fff; font: inherit; cursor: pointer; }
+
 /* ---------- Page-specific styles go below, one section per page ---------- */
+
+/* ---------- index.html (dashboard) ---------- */
+.stats { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: var(--space); }
+.stat { display: flex; flex-direction: column; gap: 4px; }
+.stat strong { font-size: 2rem; }
