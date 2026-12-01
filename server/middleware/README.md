@@ -9,7 +9,7 @@ Functions with the shape `(req, res, next)` that run **before** a controller. Th
 | `notFound.js` ✔ | Runs when no `/api` route matched. (Unknown **pages** get `public/404.html` instead, see `server.js`) | `404 { "error": "Not found" }` |
 | `errorHandler.js` ✔ | Catches errors thrown or passed to `next(err)`. Registered last in `server.js` | `500 { "error": "Internal server error" }` with no stack trace; `400` for invalid JSON; the error's own status for expected errors |
 | `requireAuth.js` ✔ | Reads the login cookie, checks the JWT and sets `req.user` | `401 { "error": "Not logged in" }` |
-| `requireRole.js` | Checks `req.user.role` | `403` if the role is wrong |
+| `requireRole.js` ✔ | `requireRole('admin')` checks `req.user.role`; `isOwnerOrAdmin(user, ownerId)` checks ownership of a record | `403 { "error": "You do not have permission to do this" }` |
 
 To send an expected error from a controller, pass it to the error handler with a status:
 
@@ -19,14 +19,10 @@ return next(Object.assign(new Error('Product not found'), { status: 404 }));
 
 Tests live next to the file (`errorHandler.test.js`) and run with `npm test`.
 
+Protecting a whole router (see `routes/admin.routes.js`):
+
 ```js
-// server/middleware/requireRole.js (example)
-exports.requireRole = (role) => (req, res, next) => {
-  if (!req.user || req.user.role !== role) {
-    return res.status(403).json({ error: 'Forbidden' });
-  }
-  next();
-};
+router.use(requireAuth, requireRole('admin')); // every route below is admin-only
 ```
 
 **Rules**

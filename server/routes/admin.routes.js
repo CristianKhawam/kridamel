@@ -1,0 +1,14 @@
+const express = require('express');
+const { requireAuth } = require('../middleware/requireAuth');
+const { requireRole } = require('../middleware/requireRole');
+const { getStats } = require('../controllers/admin.controller');
+
+const router = express.Router();
+
+// Every route in this file is admin-only: checked once here, on the server.
+// Visitor → 401 (requireAuth). Customer → 403 (requireRole).
+router.use(requireAuth, requireRole('admin'));
+
+router.get('/stats', getStats); // GET /api/admin/stats
+
+module.exports = router;

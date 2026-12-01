@@ -7,11 +7,8 @@ document.getElementById('site-header').innerHTML = `
   <a class="logo" href="/admin/">KRIDAMEL ADMIN</a>
   <nav>
     <a href="/admin/">Dashboard</a>
-    <a href="/admin/products.html">Products</a>
-    <a href="/admin/orders.html">Orders</a>
-    <a href="/admin/inventory.html">Inventory</a>
-    <a href="/admin/reports.html">Reports</a>
     <a href="/customer/">View store</a>
+    <button id="logout" class="link-button" type="button">Log out</button>
   </nav>`;
 
 document.getElementById('site-footer').textContent = 'KRIDAMEL Admin panel';
@@ -20,3 +17,24 @@ document.getElementById('site-footer').textContent = 'KRIDAMEL Admin panel';
 for (const link of document.querySelectorAll('#site-header nav a')) {
   if (link.pathname === location.pathname) link.setAttribute('aria-current', 'page');
 }
+
+document.getElementById('logout').addEventListener('click', async () => {
+  await api('/api/auth/logout', { method: 'POST' });
+  location.href = '/customer/';
+});
+
+// Only admins should use these pages. The REAL protection is on the server: every /api/admin
+// route answers 401 or 403. This check only sends other people to the right page.
+// Page scripts wait for it:  const admin = await adminReady; if (!admin) return;
+const adminReady = api('/api/auth/me')
+  .then(({ user }) => {
+    if (user.role === 'admin') return user;
+    location.href = '/customer/'; // a customer is logged in
+    return null;
+  })
+  .catch((err) => {
+    if (err.status === 401) {
+      location.href = `/customer/login.html?next=${encodeURIComponent(location.pathname + location.search)}`;
+    }
+    return null;
+  });

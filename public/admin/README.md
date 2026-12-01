@@ -8,7 +8,7 @@ Same structure as `customer/`: copy `_template.html` and follow the steps in `pu
 
 | Page | File |
 |---|---|
-| Dashboard | `index.html` ✔ (placeholder) |
+| Dashboard | `index.html` ✔ (stats) |
 | Products / product form | `products.html`, `product-edit.html` |
 | Categories | `categories.html` |
 | Brands and tags | `brands-tags.html` |
@@ -21,4 +21,4 @@ Same structure as `customer/`: copy `_template.html` and follow the steps in `pu
 
 Hiding these pages is **not** the protection. Every `/api/admin/...` route is protected on the server with `requireAuth` and `requireRole('admin')`, so a customer gets `403` even if they open the page.
 
-Each admin page should still call `GET /api/auth/me` when it loads and send non-admins to `/customer/login.html`. That only improves the experience; it is not security.
+`js/layout.js` calls `GET /api/auth/me` and exposes `adminReady` (the admin user, or `null`). Visitors go to the login page and customers go to the store. Page scripts start with `const admin = await adminReady; if (!admin) return;`. That only improves the experience; it is not security.
