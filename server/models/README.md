@@ -11,6 +11,8 @@ One Mongoose model per MongoDB collection. The fields follow the database schema
 | `Brand.js` | brands | Fictitious brands, unique name |
 | `Tag.js` | tags | New Arrival, Best Seller, Sale |
 | `Product.js` | products | Price in cents, optional `salePrice` lower than `price`, embedded `variants` with their own `stock`, unique SKU, `currentPrice` (sale price or price, set automatically, used to filter and sort) |
+| `Coupon.js` | coupons | `percent` or `fixed` discount, minimum subtotal, expiry, usage limit |
+| `Cart.js` | carts | One per user; only product, variant and quantity (prices are always read from the products) |
 
 Tests: `models.test.js` checks the validation rules with `validate()`, without a database (`npm test`).
 
