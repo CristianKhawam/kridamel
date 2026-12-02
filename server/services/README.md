@@ -2,19 +2,19 @@
 
 Reusable logic that is not tied to a single endpoint. Controllers call services; services never use `req` or `res`.
 
-**Planned files**
+**Files**
 
 | File | Does |
 |---|---|
-| `emailService.js` | Sends emails through the HTTP email API (password reset, order confirmed, ready for pickup) |
-| `paymentService.js` | Simulated payment: `4242…` approved, `4000 0000 0000 0002` declined |
-| `pricing.js` | Subtotal, coupon discount, 5% GST and total, all in cents |
+| `pricing.js` ✔ | Coupon rules, discount, delivery fee ($9.99, free from $75), 5% GST and total, all in cents. Tested in `pricing.test.js` |
+| `cart.js` ✔ | `buildCart(userId, method)`: reads the cart with today's prices and stock from the database (used by the cart API and checkout) |
+| `email.js` (planned) | Sends emails through the HTTP email API (password reset, order confirmed, ready for pickup) |
+| `payment.js` (planned) | Simulated payment: `4242…` approved, `4000 0000 0000 0002` declined |
 
 ```js
-// server/services/pricing.js (example)
-const GST_RATE = 0.05; // Alberta
-
-exports.calcTax = (cents) => Math.round(cents * GST_RATE);
+const { calculateTotals } = require('../services/pricing');
+calculateTotals({ subtotal: 10000, coupon, method: 'delivery' });
+// → { subtotal, discount, shipping, tax, total }  (all in cents)
 ```
 
 **Rules**
