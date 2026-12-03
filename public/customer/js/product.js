@@ -136,18 +136,35 @@ function updateStock() {
   }
 }
 
-document.getElementById('add-to-cart').addEventListener('click', () => {
+document.getElementById('add-to-cart').addEventListener('click', async () => {
   const variant = selectedVariant();
   const quantity = Number(document.getElementById('quantity').value);
   const message = document.getElementById('cart-message');
+  const button = document.getElementById('add-to-cart');
   if (!variant || variant.stock === 0) return; // the button is disabled in this case anyway
   if (!Number.isInteger(quantity) || quantity < 1 || quantity > variant.stock) {
     message.textContent = `Choose a quantity between 1 and ${variant.stock}.`;
     return;
   }
-  // shortcut: the cart API arrives in Checkpoint 3 (issues #12 and #13); then call
-  // api('/api/cart/items', { method: 'POST', body: { productId: product._id, variantId: variant._id, quantity } })
-  message.textContent = 'The cart will be available soon.';
+
+  // Only ids and the quantity are sent: the server reads the price and checks the stock itself.
+  button.disabled = true;
+  message.className = 'status';
+  try {
+    await api('/api/cart/items', { method: 'POST', body: { productId: product._id, variantId: variant._id, quantity } });
+    message.textContent = 'Added to your cart. ';
+    const link = document.createElement('a');
+    link.href = '/customer/cart.html';
+    link.textContent = 'View cart';
+    message.append(link);
+    refreshCartCount(); // from layout.js
+  } catch (err) {
+    if (err.status === 401) return goToLogin(); // the cart needs an account
+    message.textContent = err.message; // e.g. "Only 3 left in stock"
+    message.classList.add('error');
+  } finally {
+    button.disabled = false;
+  }
 });
 
 async function loadProduct() {

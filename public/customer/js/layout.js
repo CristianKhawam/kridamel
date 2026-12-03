@@ -13,7 +13,7 @@ document.getElementById('site-header').innerHTML = `
   <nav>
     <a id="account-link" href="/customer/login.html">Log in</a>
     <a href="/customer/orders.html">Orders</a>
-    <a href="/customer/cart.html">Cart</a>
+    <a id="cart-link" href="/customer/cart.html">Cart</a>
   </nav>`;
 
 document.getElementById('site-footer').innerHTML = `
@@ -42,6 +42,7 @@ const sessionReady = api('/api/auth/me')
 
 sessionReady.then((user) => {
   if (!user) return;
+  refreshCartCount();
   const account = document.getElementById('account-link');
   account.href = '/customer/account.html';
   account.textContent = `Hi, ${user.name.split(' ')[0]}`;
@@ -56,4 +57,15 @@ sessionReady.then((user) => {
 // Sends a visitor to the login page and brings them back here afterwards.
 function goToLogin() {
   location.href = `/customer/login.html?next=${encodeURIComponent(location.pathname + location.search)}`;
+}
+
+// Shows the number of items in the header: "Cart (3)". Pages call it after changing the cart.
+async function refreshCartCount() {
+  try {
+    const cart = await api('/api/cart');
+    const count = cart.items.reduce((sum, item) => sum + item.quantity, 0);
+    document.getElementById('cart-link').textContent = count ? `Cart (${count})` : 'Cart';
+  } catch {
+    // not logged in: keep "Cart"
+  }
 }
