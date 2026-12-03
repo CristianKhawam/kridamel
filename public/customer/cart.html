@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cart · KRIDAMEL</title>
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/customer/css/customer.css">
+</head>
+<body>
+  <header id="site-header" class="site-header"></header>
+
+  <main class="container">
+    <h1>Your cart</h1>
+    <p id="status" class="status" role="status"></p>
+
+    <div id="cart" class="cart" hidden>
+      <ul id="cart-items" class="cart-items"></ul>
+
+      <aside class="card summary">
+        <h2>Order summary</h2>
+        <form id="coupon-form" class="coupon-form" novalidate>
+          <label>Coupon code <input name="code" autocomplete="off"></label>
+          <button class="btn secondary" type="submit">Apply</button>
+        </form>
+        <p id="coupon-info" class="muted"></p>
+        <dl id="totals" class="totals"></dl>
+        <a class="btn" href="/customer/checkout.html">Checkout</a>
+      </aside>
+    </div>
+
+    <div id="empty" class="card" hidden>
+      <p>Your cart is empty.</p>
+      <a class="btn" href="/customer/">Start shopping</a>
+    </div>
+  </main>
+
+  <footer id="site-footer" class="site-footer"></footer>
+
+  <script src="/js/api.js"></script>
+  <script src="/customer/js/layout.js"></script>
+  <script src="/customer/js/cart.js"></script>
+</body>
+</html>
