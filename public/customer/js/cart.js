@@ -49,22 +49,6 @@ function cartLine(item) {
   return li;
 }
 
-// Subtotal, discount, GST, total – exactly as the API returned them.
-function showTotals(cart) {
-  const rows = [['Subtotal', formatPrice(cart.subtotal)]];
-  if (cart.discount) rows.push([`Discount (${cart.coupon})`, `−${formatPrice(cart.discount)}`]);
-  rows.push(['GST (5%)', formatPrice(cart.tax)], ['Total', formatPrice(cart.total)]);
-  document.getElementById('totals').replaceChildren(
-    ...rows.flatMap(([label, value]) => {
-      const dt = document.createElement('dt');
-      dt.textContent = label;
-      const dd = document.createElement('dd');
-      dd.textContent = value;
-      return [dt, dd];
-    })
-  );
-}
-
 function showCoupon(cart) {
   const info = document.getElementById('coupon-info');
   info.replaceChildren();
@@ -86,7 +70,7 @@ function showCart(cart) {
   document.getElementById('empty').hidden = !empty;
   document.getElementById('cart').hidden = empty;
   document.getElementById('cart-items').replaceChildren(...cart.items.map(cartLine));
-  showTotals(cart);
+  showTotals(document.getElementById('totals'), cart, { couponCode: cart.coupon }); // from totals.js
   showCoupon(cart);
   refreshCartCount(); // header "Cart (n)"
 }

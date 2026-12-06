@@ -13,8 +13,8 @@ To create a page, copy `_template.html` and follow the steps in `public/README.m
 | Search results | `search.html` |
 | Product detail | `product.html` ✔ |
 | Cart | `cart.html` ✔ |
-| Checkout | `checkout.html` |
-| Order confirmation | `order-confirmation.html` |
+| Checkout | `checkout.html` ✔ |
+| Order confirmation | `order-confirmation.html` ✔ |
 | My orders / order detail | `orders.html`, `order-detail.html` |
 | Login / register | `login.html` ✔, `register.html` ✔ (demo profiles) |
 | Forgot / reset password | `forgot-password.html`, `reset-password.html` |

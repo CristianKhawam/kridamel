@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Order confirmed · KRIDAMEL</title>
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/customer/css/customer.css">
+</head>
+<body>
+  <header id="site-header" class="site-header"></header>
+
+  <main class="container">
+    <p id="status" class="status" role="status"></p>
+
+    <section id="confirmation" class="card confirmation" hidden>
+      <h1>Thank you! Your order is confirmed.</h1>
+      <p class="order-number">Order number: <strong id="order-number"></strong></p>
+      <p id="fulfillment"></p>
+      <ul id="items" class="summary-items"></ul>
+      <dl id="totals" class="totals"></dl>
+      <p id="paid" class="muted"></p>
+      <p>
+        <a class="btn" href="/customer/orders.html">My orders</a>
+        <a class="btn secondary" href="/customer/">Continue shopping</a>
+      </p>
+    </section>
+  </main>
+
+  <footer id="site-footer" class="site-footer"></footer>
+
+  <script src="/js/api.js"></script>
+  <script src="/customer/js/layout.js"></script>
+  <script src="/js/totals.js"></script>
+  <script src="/customer/js/order-confirmation.js"></script>
+</body>
+</html>

@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Checkout · KRIDAMEL</title>
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/customer/css/customer.css">
+</head>
+<body>
+  <header id="site-header" class="site-header"></header>
+
+  <main class="container">
+    <h1>Checkout</h1>
+    <p id="status" class="status" role="status"></p>
+
+    <div id="checkout" class="cart" hidden>
+      <form id="checkout-form" class="form" novalidate>
+        <fieldset class="form">
+          <legend>1. Pickup or delivery</legend>
+          <label class="choice"><input type="radio" name="fulfillmentMethod" value="pickup" checked>
+            <span><b>Pickup</b> – free, at KRIDAMEL Store, 123 Demo Ave SW, Calgary AB</span></label>
+          <label class="choice"><input type="radio" name="fulfillmentMethod" value="delivery">
+            <span><b>Delivery</b> – $9.99, free from $75</span></label>
+
+          <div id="address-fields" class="form" hidden>
+            <label>Street <input name="address.line1" autocomplete="address-line1"></label>
+            <div class="form-row">
+              <label>City <input name="address.city" autocomplete="address-level2"></label>
+              <label>Province <input name="address.province" autocomplete="address-level1"></label>
+              <label>Postal code <input name="address.postalCode" autocomplete="postal-code"></label>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset class="form">
+          <legend>2. Payment (simulated)</legend>
+          <p class="muted">Test cards: <b>4242 4242 4242 4242</b> is approved, <b>4000 0000 0000 0002</b> is declined. Any future date and any 3 digits work.</p>
+          <label>Card number <input name="payment.cardNumber" inputmode="numeric" autocomplete="off"></label>
+          <div class="form-row">
+            <label>Expiry (MM/YY) <input name="payment.expiry" placeholder="12/28" autocomplete="off"></label>
+            <label>CVV <input name="payment.cvv" inputmode="numeric" maxlength="4" autocomplete="off"></label>
+          </div>
+        </fieldset>
+
+        <button id="place-order" class="btn" type="submit">Place order</button>
+      </form>
+
+      <aside class="card summary">
+        <h2>Your order</h2>
+        <ul id="summary-items" class="summary-items"></ul>
+        <dl id="totals" class="totals"></dl>
+      </aside>
+    </div>
+  </main>
+
+  <footer id="site-footer" class="site-footer"></footer>
+
+  <script src="/js/api.js"></script>
+  <script src="/customer/js/layout.js"></script>
+  <script src="/js/totals.js"></script>
+  <script src="/customer/js/checkout.js"></script>
+</body>
+</html>
