@@ -1,6 +1,6 @@
 // Resets the database and fills it with fictitious demo data.
 // Run with: npm run seed
-// WARNING: it DELETES the current users, categories, brands, tags, products and coupons first.
+// WARNING: it DELETES ALL the current data first (users, products, orders, carts…).
 const mongoose = require('mongoose');
 const bcrypt = require('bcryptjs');
 const connectDB = require('../config/db');
@@ -18,10 +18,13 @@ const slugify = (text) => text.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace
 async function seed() {
   await connectDB();
 
-  // 1. Empty every collection and make sure the unique indexes exist.
-  //    Deleting first is what makes running the seed twice safe (no duplicates).
+  // 1. Empty EVERY collection (users, products, orders, carts, payments…) and make sure the unique
+  //    indexes exist. Deleting first is what makes running the seed twice safe (no duplicates),
+  //    and it never leaves orders or carts pointing to products that no longer exist.
+  for (const collection of await mongoose.connection.db.collections()) {
+    await collection.deleteMany({});
+  }
   for (const Model of [User, Category, Brand, Tag, Product, Coupon]) {
-    await Model.deleteMany({});
     await Model.syncIndexes();
   }
 

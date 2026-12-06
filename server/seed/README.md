@@ -13,7 +13,7 @@ Run it with:
 npm run seed
 ```
 
-⚠️ It **deletes** the current data first. Everyone shares the same Atlas database, so tell the team before running it.
+⚠️ It **deletes all** the current data first (including orders and carts). Everyone shares the same Atlas database, so tell the team before running it.
 
 Product images are the placeholders in `public/images/` (one per top-level category).
 

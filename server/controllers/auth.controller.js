@@ -1,11 +1,11 @@
 const bcrypt = require('bcryptjs');
 const jwt = require('jsonwebtoken');
 const User = require('../models/User');
+const { addressProblems, cleanAddress } = require('../services/validation');
 
 const COOKIE_NAME = 'token';
 const SEVEN_DAYS = 7 * 24 * 60 * 60 * 1000; // in milliseconds
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-const POSTAL_CODE_PATTERN = /^[A-Za-z]\d[A-Za-z][ -]?\d[A-Za-z]\d$/; // Canadian, e.g. T2P 1J9
 
 // Fictitious profiles that pre-fill the registration form (cartoon characters, joke addresses).
 // The email and password are always typed by the tester, so a real inbox can receive emails.
@@ -47,16 +47,7 @@ function validateRegister({ name, email, password, phone, address }) {
     errors.push({ field: 'phone', message: 'must be text of at most 20 characters' });
   }
   // The address is optional, but if it is sent, every part is required.
-  if (address !== undefined) {
-    for (const part of ['line1', 'city', 'province', 'postalCode']) {
-      if (typeof address?.[part] !== 'string' || !address[part].trim()) {
-        errors.push({ field: `address.${part}`, message: 'is required' });
-      }
-    }
-    if (typeof address?.postalCode === 'string' && address.postalCode.trim() && !POSTAL_CODE_PATTERN.test(address.postalCode.trim())) {
-      errors.push({ field: 'address.postalCode', message: 'must be a Canadian postal code, e.g. T2P 1J9' });
-    }
-  }
+  if (address !== undefined) errors.push(...addressProblems(address));
   return errors;
 }
 
@@ -86,14 +77,7 @@ exports.register = async (req, res, next) => {
       email,
       phone: body.phone,
       addresses: body.address
-        ? [{
-            label: 'Home',
-            line1: body.address.line1.trim(),
-            city: body.address.city.trim(),
-            province: body.address.province.trim(),
-            postalCode: body.address.postalCode.trim().toUpperCase(),
-            isDefault: true,
-          }]
+        ? [{ label: 'Home', ...cleanAddress(body.address), isDefault: true }]
         : [],
       passwordHash: await bcrypt.hash(body.password, 10),
     });

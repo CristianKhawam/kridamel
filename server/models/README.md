@@ -13,6 +13,9 @@ One Mongoose model per MongoDB collection. The fields follow the database schema
 | `Product.js` | products | Price in cents, optional `salePrice` lower than `price`, embedded `variants` with their own `stock`, unique SKU, `currentPrice` (sale price or price, set automatically, used to filter and sort) |
 | `Coupon.js` | coupons | `percent` or `fixed` discount, minimum subtotal, expiry, usage limit |
 | `Cart.js` | carts | One per user; only product, variant and quantity (prices are always read from the products) |
+| `Order.js` | orders | Copy of the items at the price paid, pickup/delivery, totals in cents, card brand + last 4, `status` and `statusHistory` |
+| `Transaction.js` | transactions | One record per simulated payment, approved or declined (brand + last 4 only) |
+| `Counter.js` | counters | `nextOrderNumber()` gives ORD-10001, ORD-10002… with an atomic `$inc` |
 
 Tests: `models.test.js` checks the validation rules with `validate()`, without a database (`npm test`).
 

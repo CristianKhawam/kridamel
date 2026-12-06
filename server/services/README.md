@@ -9,7 +9,8 @@ Reusable logic that is not tied to a single endpoint. Controllers call services;
 | `pricing.js` ✔ | Coupon rules, discount, delivery fee ($9.99, free from $75), 5% GST and total, all in cents. Tested in `pricing.test.js` |
 | `cart.js` ✔ | `buildCart(userId, method)`: reads the cart with today's prices and stock from the database (used by the cart API and checkout) |
 | `email.js` (planned) | Sends emails through the HTTP email API (password reset, order confirmed, ready for pickup) |
-| `payment.js` (planned) | Simulated payment: `4242…` approved, `4000 0000 0000 0002` declined |
+| `payment.js` ✔ | Simulated payment: card checks (Luhn, MM/YY, CVV); `4242…` approved, `4000 0000 0000 0002` declined; returns only brand + last 4 |
+| `validation.js` ✔ | Shared checks, e.g. `addressProblems(address)` for Canadian addresses |
 
 ```js
 const { calculateTotals } = require('../services/pricing');
