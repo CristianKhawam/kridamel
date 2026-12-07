@@ -20,3 +20,8 @@
   .two-columns { grid-template-columns: 2fr 1fr; align-items: start; }
 }
 .muted { color: var(--color-muted); }
+
+/* ---------- inventory.html ---------- */
+.stock-low td { background: #fffbeb; }
+.stock-out td { background: #fef2f2; }
+.stock-out td.right { color: var(--color-error); font-weight: 700; }

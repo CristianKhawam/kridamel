@@ -8,6 +8,7 @@ document.getElementById('site-header').innerHTML = `
   <nav>
     <a href="/admin/">Dashboard</a>
     <a href="/admin/orders.html">Orders</a>
+    <a href="/admin/inventory.html">Inventory</a>
     <a href="/customer/">View store</a>
     <button id="logout" class="link-button" type="button">Log out</button>
   </nav>`;

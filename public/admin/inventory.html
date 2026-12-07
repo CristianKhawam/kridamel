@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Inventory · KRIDAMEL Admin</title>
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/admin/css/admin.css">
+</head>
+<body>
+  <header id="site-header" class="site-header"></header>
+
+  <main class="container">
+    <h1>Inventory</h1>
+
+    <form id="filters" class="filters" method="get">
+      <label>Show
+        <select name="show">
+          <option value="all">All variants</option>
+          <option value="low">Low or out of stock</option>
+          <option value="out">Out of stock</option>
+        </select>
+      </label>
+      <label>Product or SKU <input type="search" name="q"></label>
+      <button class="btn" type="submit">Filter</button>
+      <a href="/admin/inventory.html">Clear</a>
+    </form>
+
+    <div class="two-columns">
+      <section>
+        <p id="status" class="status" role="status"></p>
+        <div class="table-wrap">
+          <table class="table">
+            <thead><tr><th>Product</th><th>Variant</th><th>SKU</th><th class="right">Stock</th><th></th></tr></thead>
+            <tbody id="rows"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <aside class="card">
+        <h2>Adjust stock</h2>
+        <p id="selected" class="muted">Choose "Adjust" on a row.</p>
+        <form id="adjust-form" class="form" novalidate hidden>
+          <label>Change (e.g. 10 or -2) <input name="change" type="number" step="1" required></label>
+          <label>Reason
+            <select name="reason">
+              <option value="restock">Restock</option>
+              <option value="return">Customer return</option>
+              <option value="damaged">Damaged</option>
+              <option value="correction">Count correction</option>
+            </select>
+          </label>
+          <label>Note (optional) <input name="note" maxlength="200"></label>
+          <button class="btn" type="submit">Save adjustment</button>
+          <p id="adjust-status" class="status" role="status"></p>
+        </form>
+
+        <h2>Recent adjustments</h2>
+        <ol id="history" class="timeline"></ol>
+      </aside>
+    </div>
+  </main>
+
+  <footer id="site-footer" class="site-footer"></footer>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/order-status.js"></script>
+  <script src="/admin/js/layout.js"></script>
+  <script src="/admin/js/inventory.js"></script>
+</body>
+</html>
