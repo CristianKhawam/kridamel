@@ -29,6 +29,13 @@ Browser ──> routes/ ──> middleware/ ──> controllers/ ──> models/
 4. **Mount**: register the router in `server.js`: `app.use('/api/<resource>', require('./routes/<resource>.routes'));`
 5. **Test**: try the success case and at least one error case (400, 401, 403 or 404).
 
+## Validation checklist (every write endpoint)
+
+1. Check types, required fields and ranges first; answer `400` with `{ error, details: [{ field, message }] }`.
+2. Check ids with `mongoose.isValidObjectId()` before querying (`400`).
+3. Never read prices, totals, user ids or roles from the body.
+4. The browser shows `details` next to the fields with `showFieldErrors()` (`public/js/api.js`).
+
 ## Rules for everyone
 
 - Errors always use the format `{ "error": "Message", "details": [...] }`.
