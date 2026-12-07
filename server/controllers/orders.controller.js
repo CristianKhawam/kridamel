@@ -9,6 +9,8 @@ const { buildCart } = require('../services/cart');
 const { validateCard, simulatePayment } = require('../services/payment');
 const { addressProblems, cleanAddress } = require('../services/validation');
 const { PICKUP_LOCATION } = require('../services/pricing');
+const { CUSTOMER_CANCELLABLE, cancelOrder } = require('../services/orderStatus');
+const { isOwnerOrAdmin } = require('../middleware/requireRole');
 
 // An error with an HTTP status: the central error handler sends its message with that status.
 const httpError = (status, message) => Object.assign(new Error(message), { status });
@@ -106,5 +108,60 @@ exports.placeOrder = async (req, res, next) => {
     res.status(201).json({ order });
   } catch (err) {
     next(err); // includes the 409 "just sold out" thrown inside the transaction
+  }
+};
+
+// GET /api/orders/mine   – the logged-in customer's orders, newest first
+exports.listMine = async (req, res, next) => {
+  try {
+    const orders = await Order.find({ user: req.user._id })
+      .sort({ createdAt: -1 })
+      .select('orderNumber status total createdAt fulfillment.method items.quantity')
+      .lean();
+    res.json(orders);
+  } catch (err) {
+    next(err);
+  }
+};
+
+// Loads an order by id and checks who may see it: its owner or an admin (403 for anyone else).
+async function findOrderFor(req, res) {
+  if (!mongoose.isValidObjectId(req.params.id)) {
+    res.status(400).json({ error: 'Invalid order id' });
+    return null;
+  }
+  const order = await Order.findById(req.params.id);
+  if (!order) {
+    res.status(404).json({ error: 'Order not found' });
+    return null;
+  }
+  if (!isOwnerOrAdmin(req.user, order.user)) {
+    res.status(403).json({ error: 'This order belongs to another customer' });
+    return null;
+  }
+  return order;
+}
+
+// GET /api/orders/:id
+exports.getOrder = async (req, res, next) => {
+  try {
+    const order = await findOrderFor(req, res);
+    if (order) res.json(order);
+  } catch (err) {
+    next(err);
+  }
+};
+
+// POST /api/orders/:id/cancel   – only while Pending or Confirmed; the stock is put back
+exports.cancelMine = async (req, res, next) => {
+  try {
+    const order = await findOrderFor(req, res);
+    if (!order) return;
+    if (!CUSTOMER_CANCELLABLE.includes(order.status)) {
+      return res.status(409).json({ error: 'Orders can only be cancelled while Pending or Confirmed' });
+    }
+    res.json(await cancelOrder(order, req.user._id, 'Cancelled by the customer'));
+  } catch (err) {
+    next(err);
   }
 };

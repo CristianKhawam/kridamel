@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Order · KRIDAMEL</title>
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/customer/css/customer.css">
+</head>
+<body>
+  <header id="site-header" class="site-header"></header>
+
+  <main class="container">
+    <p><a href="/customer/orders.html">← My orders</a></p>
+    <p id="status" class="status" role="status"></p>
+
+    <article id="order" class="order-detail" hidden>
+      <h1>Order <span id="order-number"></span> <span id="order-status"></span></h1>
+      <p id="order-date" class="muted"></p>
+
+      <div class="cart">
+        <section>
+          <ul id="items" class="cart-items"></ul>
+          <h2>Status history</h2>
+          <ol id="timeline" class="timeline"></ol>
+        </section>
+
+        <aside class="card summary">
+          <h2>Summary</h2>
+          <p id="fulfillment"></p>
+          <dl id="totals" class="totals"></dl>
+          <p id="paid" class="muted"></p>
+          <button id="cancel" class="btn secondary" type="button" hidden>Cancel order</button>
+        </aside>
+      </div>
+    </article>
+  </main>
+
+  <footer id="site-footer" class="site-footer"></footer>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/order-status.js"></script>
+  <script src="/customer/js/layout.js"></script>
+  <script src="/js/totals.js"></script>
+  <script src="/customer/js/order-detail.js"></script>
+</body>
+</html>
