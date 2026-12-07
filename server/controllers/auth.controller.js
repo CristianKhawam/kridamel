@@ -1,7 +1,9 @@
+const crypto = require('crypto');
 const bcrypt = require('bcryptjs');
 const jwt = require('jsonwebtoken');
 const User = require('../models/User');
 const { addressProblems, cleanAddress } = require('../services/validation');
+const { sendEmailInBackground, passwordResetEmail } = require('../services/email');
 
 const COOKIE_NAME = 'token';
 const SEVEN_DAYS = 7 * 24 * 60 * 60 * 1000; // in milliseconds
@@ -123,6 +125,61 @@ exports.logout = (req, res) => {
 // GET /api/auth/me   (requireAuth runs first and sets req.user)
 exports.me = (req, res) => {
   res.json({ user: req.user });
+};
+
+const RESET_MINUTES = 30;
+
+// We store only a HASH of the reset token. If someone read the database, they still could not use it.
+const hashToken = (token) => crypto.createHash('sha256').update(token).digest('hex');
+
+// POST /api/auth/forgot-password   { email }
+exports.forgotPassword = async (req, res, next) => {
+  try {
+    const { email } = req.body || {};
+    if (typeof email !== 'string' || !EMAIL_PATTERN.test(email.trim())) {
+      return res.status(400).json({ error: 'Invalid email', details: [{ field: 'email', message: 'must be a valid email' }] });
+    }
+
+    const user = await User.findOne({ email: email.trim().toLowerCase() });
+    if (user) {
+      const token = crypto.randomBytes(32).toString('hex'); // 64 random characters
+      user.passwordReset = { tokenHash: hashToken(token), expiresAt: new Date(Date.now() + RESET_MINUTES * 60 * 1000) };
+      await user.save();
+      const link = `${process.env.APP_BASE_URL || 'http://localhost:3000'}/customer/reset-password.html?token=${token}`;
+      sendEmailInBackground(passwordResetEmail(user, link));
+    }
+
+    // The SAME answer whether the email has an account or not, so nobody can find out who is registered.
+    res.json({ message: `If that email has an account, we sent a link to reset the password. It is valid for ${RESET_MINUTES} minutes.` });
+  } catch (err) {
+    next(err);
+  }
+};
+
+// POST /api/auth/reset-password   { token, password }
+exports.resetPassword = async (req, res, next) => {
+  try {
+    const { token, password } = req.body || {};
+    const details = [];
+    if (typeof token !== 'string' || !/^[a-f0-9]{64}$/.test(token)) details.push({ field: 'token', message: 'is not a valid reset link' });
+    if (typeof password !== 'string' || password.length < 8) details.push({ field: 'password', message: 'must be at least 8 characters' });
+    if (details.length) return res.status(400).json({ error: 'Invalid request', details });
+
+    const user = await User.findOne({
+      'passwordReset.tokenHash': hashToken(token),
+      'passwordReset.expiresAt': { $gt: new Date() }, // not expired
+    });
+    if (!user) {
+      return res.status(400).json({ error: 'This reset link is invalid, already used or expired. Please ask for a new one.' });
+    }
+
+    user.passwordHash = await bcrypt.hash(password, 10);
+    user.passwordReset = undefined; // single use: the token is deleted
+    await user.save();
+    res.json({ message: 'Your password was changed. You can log in now.' });
+  } catch (err) {
+    next(err);
+  }
 };
 
 exports.validateRegister = validateRegister; // exported for the tests
