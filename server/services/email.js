@@ -68,4 +68,48 @@ function passwordResetEmail(user, link) {
   };
 }
 
-module.exports = { sendEmail, sendEmailInBackground, passwordResetEmail, layout, escapeHtml };
+const money = (cents) => `$${(cents / 100).toFixed(2)}`;
+
+// "Pickup at …" or "Delivery to …" for an order.
+function fulfillmentText(order) {
+  const f = order.fulfillment;
+  return f.method === 'pickup'
+    ? `Pickup at ${f.pickupLocation}. We will email you when it is ready.`
+    : `Delivery to ${f.address.line1}, ${f.address.city} ${f.address.province} ${f.address.postalCode}.`;
+}
+
+function orderConfirmationEmail(order, user) {
+  const totals = [
+    ['Subtotal', money(order.subtotal)],
+    ...(order.discount ? [[`Discount (${order.couponCode})`, `−${money(order.discount)}`]] : []),
+    ...(order.fulfillment.method === 'delivery' ? [['Delivery', order.shipping ? money(order.shipping) : 'Free']] : []),
+    ['GST (5%)', money(order.tax)],
+    ['Total', money(order.total)],
+  ];
+  const itemRows = order.items
+    .map((i) => `<tr><td>${escapeHtml(i.name)} – ${escapeHtml(i.variantLabel)} × ${i.quantity}</td><td style="text-align:right">${money(i.lineTotal)}</td></tr>`)
+    .join('');
+  const totalRows = totals.map(([label, value]) => `<tr><td>${escapeHtml(label)}</td><td style="text-align:right">${value}</td></tr>`).join('');
+
+  return {
+    to: user.email,
+    subject: `Order ${order.orderNumber} confirmed`,
+    text: [
+      `Hi ${user.name}, thanks for your order!`,
+      `Order number: ${order.orderNumber}`,
+      ...order.items.map((i) => `- ${i.name} (${i.variantLabel}) x ${i.quantity}: ${money(i.lineTotal)}`),
+      ...totals.map(([label, value]) => `${label}: ${value}`),
+      fulfillmentText(order),
+    ].join('\n'),
+    html: layout(
+      `Order ${order.orderNumber} confirmed`,
+      `<p>Hi ${escapeHtml(user.name)}, thanks for your order!</p>
+       <table style="width:100%;border-collapse:collapse">${itemRows}</table>
+       <table style="width:100%;margin-top:12px">${totalRows}</table>
+       <p>${escapeHtml(fulfillmentText(order))}</p>
+       <p style="color:#6b7280">Paid with ${escapeHtml(order.payment.brand)} •••• ${escapeHtml(order.payment.last4)}</p>`
+    ),
+  };
+}
+
+module.exports = { sendEmail, sendEmailInBackground, passwordResetEmail, orderConfirmationEmail, layout, escapeHtml, money };
