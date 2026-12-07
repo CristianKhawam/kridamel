@@ -4,7 +4,7 @@
 // and <footer id="site-footer" class="site-footer"></footer>.
 
 document.getElementById('site-header').innerHTML = `
-  <a class="logo" href="/admin/">KRIDAMEL ADMIN</a>
+  <a class="logo" href="/admin/"><img src="/images/logo.png" alt="KRIDAMEL" width="96" height="44"> Admin</a>
   <nav>
     <a href="/admin/">Dashboard</a>
     <a href="/admin/orders.html">Orders</a>

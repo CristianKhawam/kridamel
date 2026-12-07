@@ -54,8 +54,9 @@ form.addEventListener('submit', async (event) => {
   clearFieldErrors(form);
 
   try {
-    await api('/api/auth/register', { method: 'POST', body: formData() });
-    location.href = '/customer/account.html';
+    const { user } = await api('/api/auth/register', { method: 'POST', body: formData() });
+    // Welcome message for a few seconds, then the store (or the ?next= page). The button stays disabled.
+    welcomeAndRedirect(user, statusEl, true);
   } catch (err) {
     statusEl.textContent = err.message;
     statusEl.classList.add('error');
