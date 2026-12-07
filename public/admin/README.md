@@ -13,7 +13,7 @@ Same structure as `customer/`: copy `_template.html` and follow the steps in `pu
 | Categories | `categories.html` |
 | Brands and tags | `brands-tags.html` |
 | Coupons | `coupons.html` |
-| Inventory | `inventory.html` |
+| Inventory | `inventory.html` ✔ |
 | Orders / order detail | `orders.html` ✔, `order-detail.html` ✔ |
 | Reports (printable) | `reports.html` |
 
