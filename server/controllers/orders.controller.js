@@ -11,6 +11,7 @@ const { addressProblems, cleanAddress } = require('../services/validation');
 const { PICKUP_LOCATION } = require('../services/pricing');
 const { CUSTOMER_CANCELLABLE, cancelOrder } = require('../services/orderStatus');
 const { isOwnerOrAdmin } = require('../middleware/requireRole');
+const { sendEmailInBackground, orderConfirmationEmail } = require('../services/email');
 
 // An error with an HTTP status: the central error handler sends its message with that status.
 const httpError = (status, message) => Object.assign(new Error(message), { status });
@@ -104,6 +105,9 @@ exports.placeOrder = async (req, res, next) => {
     } finally {
       await session.endSession();
     }
+
+    // 5. The order is saved. Only now send the email: if it fails, the order is kept and the error is logged.
+    sendEmailInBackground(orderConfirmationEmail(order, req.user));
 
     res.status(201).json({ order });
   } catch (err) {
