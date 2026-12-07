@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My orders · KRIDAMEL</title>
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/customer/css/customer.css">
+</head>
+<body>
+  <header id="site-header" class="site-header"></header>
+
+  <main class="container">
+    <h1>My orders</h1>
+    <p id="status" class="status" role="status"></p>
+
+    <div id="orders" class="table-wrap" hidden>
+      <table class="table">
+        <thead>
+          <tr><th>Order</th><th>Date</th><th>Method</th><th>Items</th><th>Status</th><th class="right">Total</th></tr>
+        </thead>
+        <tbody id="order-rows"></tbody>
+      </table>
+    </div>
+
+    <div id="empty" class="card" hidden>
+      <p>You have no orders yet.</p>
+      <a class="btn" href="/customer/">Start shopping</a>
+    </div>
+  </main>
+
+  <footer id="site-footer" class="site-footer"></footer>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/order-status.js"></script>
+  <script src="/customer/js/layout.js"></script>
+  <script src="/customer/js/orders.js"></script>
+</body>
+</html>
