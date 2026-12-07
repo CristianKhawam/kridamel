@@ -12,3 +12,11 @@
 .stats { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: var(--space); }
 .stat { display: flex; flex-direction: column; gap: 4px; }
 .stat strong { font-size: 2rem; }
+
+/* ---------- orders.html / order-detail.html ---------- */
+.order-admin h1 { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.two-columns { display: grid; gap: var(--space); }
+@media (min-width: 900px) {
+  .two-columns { grid-template-columns: 2fr 1fr; align-items: start; }
+}
+.muted { color: var(--color-muted); }

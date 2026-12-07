@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Order · KRIDAMEL Admin</title>
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/admin/css/admin.css">
+</head>
+<body>
+  <header id="site-header" class="site-header"></header>
+
+  <main class="container">
+    <p><a href="/admin/orders.html">← All orders</a></p>
+    <p id="status" class="status" role="status"></p>
+
+    <article id="order" class="order-admin" hidden>
+      <h1>Order <span id="order-number"></span> <span id="order-status"></span></h1>
+      <p id="order-date" class="muted"></p>
+
+      <div class="two-columns">
+        <section>
+          <h2>Customer</h2>
+          <p id="customer"></p>
+          <h2>Items</h2>
+          <div class="table-wrap">
+            <table class="table">
+              <thead><tr><th>Product</th><th>SKU</th><th class="right">Qty</th><th class="right">Line total</th></tr></thead>
+              <tbody id="items"></tbody>
+            </table>
+          </div>
+          <h2>Status history</h2>
+          <ol id="timeline" class="timeline"></ol>
+        </section>
+
+        <aside class="card">
+          <h2>Change status</h2>
+          <form id="status-form" class="form" novalidate>
+            <label>New status <select name="status"></select></label>
+            <label>Note (optional) <input name="note" maxlength="200"></label>
+            <button class="btn" type="submit">Update status</button>
+            <p id="form-status" class="status" role="status"></p>
+          </form>
+          <p id="final-status" class="muted" hidden>This order is finished: its status cannot change any more.</p>
+
+          <h2>Summary</h2>
+          <p id="fulfillment"></p>
+          <dl id="totals" class="totals"></dl>
+          <p id="paid" class="muted"></p>
+        </aside>
+      </div>
+    </article>
+  </main>
+
+  <footer id="site-footer" class="site-footer"></footer>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/order-status.js"></script>
+  <script src="/js/totals.js"></script>
+  <script src="/admin/js/layout.js"></script>
+  <script src="/admin/js/order-detail.js"></script>
+</body>
+</html>

@@ -1,5 +1,5 @@
 // Draws a totals list (subtotal, discount, delivery, GST, total) inside a <dl>.
-// Used by the cart, checkout, confirmation and order pages. The numbers always come from the API.
+// Used by the customer pages (cart, checkout, confirmation, order detail) and the admin order page. The numbers always come from the API.
 function showTotals(dl, totals, { showShipping = false, couponCode = null } = {}) {
   const rows = [['Subtotal', formatPrice(totals.subtotal)]];
   if (totals.discount) rows.push([`Discount${couponCode ? ` (${couponCode})` : ''}`, `−${formatPrice(totals.discount)}`]);

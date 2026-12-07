@@ -112,4 +112,29 @@ function orderConfirmationEmail(order, user) {
   };
 }
 
-module.exports = { sendEmail, sendEmailInBackground, passwordResetEmail, orderConfirmationEmail, layout, escapeHtml, money };
+function readyForPickupEmail(order, user) {
+  const where = order.fulfillment.pickupLocation;
+  return {
+    to: user.email,
+    subject: `Your order ${order.orderNumber} is ready for pickup`,
+    text: `Hi ${user.name},\n\nGood news: your order ${order.orderNumber} is ready.\nPick it up at: ${where}\nHours: Monday to Saturday, 10:00–20:00.\nPlease bring your order number.`,
+    html: layout(
+      'Your order is ready for pickup',
+      `<p>Hi ${escapeHtml(user.name)},</p>
+       <p>Good news: your order <b>${escapeHtml(order.orderNumber)}</b> is ready.</p>
+       <p><b>Pick it up at:</b> ${escapeHtml(where)}<br><b>Hours:</b> Monday to Saturday, 10:00–20:00</p>
+       <p>Please bring your order number.</p>`
+    ),
+  };
+}
+
+module.exports = {
+  sendEmail,
+  sendEmailInBackground,
+  passwordResetEmail,
+  orderConfirmationEmail,
+  readyForPickupEmail,
+  layout,
+  escapeHtml,
+  money,
+};

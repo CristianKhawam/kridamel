@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Orders · KRIDAMEL Admin</title>
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/admin/css/admin.css">
+</head>
+<body>
+  <header id="site-header" class="site-header"></header>
+
+  <main class="container">
+    <h1>Orders</h1>
+
+    <!-- A normal GET form: the filters stay in the URL, so the page can be reloaded or shared. -->
+    <form id="filters" class="filters" method="get">
+      <label>Status
+        <select name="status">
+          <option value="">All</option>
+          <option value="Pending">Pending</option>
+          <option value="Confirmed">Confirmed</option>
+          <option value="Processing">Processing</option>
+          <option value="ReadyForPickup">Ready for pickup</option>
+          <option value="OutForDelivery">Out for delivery</option>
+          <option value="Completed">Completed</option>
+          <option value="Cancelled">Cancelled</option>
+        </select>
+      </label>
+      <label>From <input type="date" name="from"></label>
+      <label>To <input type="date" name="to"></label>
+      <label>Order number or email <input type="search" name="q"></label>
+      <button class="btn" type="submit">Filter</button>
+      <a href="/admin/orders.html">Clear</a>
+    </form>
+
+    <p id="status" class="status" role="status"></p>
+    <div class="table-wrap">
+      <table class="table">
+        <thead>
+          <tr><th>Order</th><th>Date</th><th>Customer</th><th>Method</th><th>Status</th><th class="right">Total</th></tr>
+        </thead>
+        <tbody id="order-rows"></tbody>
+      </table>
+    </div>
+    <nav id="pagination" class="pagination" aria-label="Pages"></nav>
+  </main>
+
+  <footer id="site-footer" class="site-footer"></footer>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/order-status.js"></script>
+  <script src="/admin/js/layout.js"></script>
+  <script src="/admin/js/orders.js"></script>
+</body>
+</html>
