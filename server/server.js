@@ -24,14 +24,17 @@ const authRoutes = require('./routes/auth.routes');
 const adminRoutes = require('./routes/admin.routes');
 const cartRoutes = require('./routes/cart.routes');
 const ordersRoutes = require('./routes/orders.routes');
+const requireBody = require('./middleware/requireBody');
 const notFound = require('./middleware/notFound');
 const errorHandler = require('./middleware/errorHandler');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
 
-// Read JSON request bodies into req.body.
-app.use(express.json());
+// Read JSON request bodies into req.body (max 20 KB: our forms are tiny).
+app.use(express.json({ limit: '20kb' }));
+// API write requests must send a JSON object.
+app.use('/api', requireBody);
 
 // The store lives in public/customer/, so the site root opens it.
 app.get('/', (req, res) => res.redirect('/customer/'));

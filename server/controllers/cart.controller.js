@@ -70,11 +70,12 @@ exports.addItem = async (req, res, next) => {
 exports.updateItem = async (req, res, next) => {
   try {
     const { quantity } = req.body || {};
+    if (!mongoose.isValidObjectId(req.params.itemId)) return res.status(400).json({ error: 'Invalid item id' });
     if (quantityProblem(quantity)) {
       return res.status(400).json({ error: 'Invalid quantity', details: [{ field: 'quantity', message: quantityProblem(quantity) }] });
     }
     const cart = await Cart.findOne({ user: req.user._id });
-    const item = mongoose.isValidObjectId(req.params.itemId) ? cart?.items.id(req.params.itemId) : null;
+    const item = cart?.items.id(req.params.itemId);
     if (!item) return res.status(404).json({ error: 'This item is not in your cart' });
 
     const product = await Product.findOne({ _id: item.product, isActive: true });
@@ -93,8 +94,9 @@ exports.updateItem = async (req, res, next) => {
 // DELETE /api/cart/items/:itemId
 exports.removeItem = async (req, res, next) => {
   try {
+    if (!mongoose.isValidObjectId(req.params.itemId)) return res.status(400).json({ error: 'Invalid item id' });
     const cart = await Cart.findOne({ user: req.user._id });
-    const item = mongoose.isValidObjectId(req.params.itemId) ? cart?.items.id(req.params.itemId) : null;
+    const item = cart?.items.id(req.params.itemId);
     if (!item) return res.status(404).json({ error: 'This item is not in your cart' });
     item.deleteOne(); // removes it from the cart's items array
     await cart.save();
