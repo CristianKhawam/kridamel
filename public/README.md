@@ -6,8 +6,11 @@ The customer store and the admin panel have **the same structure**:
 
 ```
 public/
-├── css/base.css             # Used by BOTH apps: colours, fonts, header/footer, .btn, .card, .status
+├── css/base.css             # Used by BOTH apps: colours, fonts, header/footer, demo-store notice, .btn, .card, .status
 ├── js/api.js                # Used by BOTH apps: api() to call the server + formatPrice()
+├── images/logo.png          # The KRIDAMEL logo shown in the header of both apps
+├── favicon.svg              # Browser tab icon (the "K" of the logo), plus favicon.ico and apple-touch-icon.png
+│                            # for older browsers and iPhones (made by planeacion/scripts/make-logo-assets.py)
 ├── customer/                # The store             → /customer/...
 │   ├── index.html           # Home page
 │   ├── _template.html       # Copy this to create a new customer page
@@ -46,6 +49,8 @@ and `js/layout.js` fills them. To add a menu link or change the footer, edit **o
 3. Create `js/<page-name>.js` in the same app and point the last `<script>` tag to it.
 4. Page-specific styles go at the bottom of that app's CSS file, in a section with the page name.
 5. If the page should be in the menu, add the link in that app's `js/layout.js`.
+
+Every page also has the three favicon `<link>` tags in its `<head>` (they are already in both `_template.html` files).
 
 Scripts load in this order on every page: `/js/api.js` → `layout.js` → the page script.
 

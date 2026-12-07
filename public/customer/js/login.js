@@ -2,13 +2,6 @@
 const form = document.getElementById('login-form');
 const statusEl = document.getElementById('status');
 
-// Where to go after logging in. Only paths of OUR site are accepted ("/..."), never "//other-site.com",
-// so nobody can build a login link that sends people to another website.
-function nextPage() {
-  const next = new URLSearchParams(location.search).get('next');
-  return next && next.startsWith('/') && !next.startsWith('//') ? next : '/customer/account.html';
-}
-
 // Keep the "next" page when the visitor goes to register instead.
 document.getElementById('register-link').href = `/customer/register.html${location.search}`;
 
@@ -24,8 +17,9 @@ form.addEventListener('submit', async (event) => {
       method: 'POST',
       body: { email: form.elements.email.value, password: form.elements.password.value },
     });
-    // Admins go to their dashboard; customers go back where they were (or to their account).
-    location.href = user.role === 'admin' ? '/admin/' : nextPage();
+    // Welcome message for a few seconds, then the right page (see layout.js).
+    // The button stays disabled, so the form cannot be sent twice while waiting.
+    welcomeAndRedirect(user, statusEl, false);
   } catch (err) {
     statusEl.textContent = err.message; // e.g. "Invalid email or password"
     statusEl.classList.add('error');

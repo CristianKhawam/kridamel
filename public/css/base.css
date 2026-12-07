@@ -1,6 +1,3 @@
-.site-footer p { margin: 4px 0; }
-.site-footer a { color: inherit; }
-.footer-note { font-size: 0.85rem; }
 /* Base styles shared by the customer store and the admin panel.
    Use the variables below instead of writing colours and sizes by hand. */
 :root {
@@ -44,11 +41,27 @@ body {
 .site-header a { color: #fff; text-decoration: none; }
 .site-header nav { display: flex; flex-wrap: wrap; gap: var(--space); }
 .site-header nav a[aria-current="page"] { text-decoration: underline; }
-.logo { font-weight: 800; letter-spacing: 0.04em; border: 2px solid #fff; padding: 4px 10px; }
+/* The KRIDAMEL logo (public/images/logo.png) on a white badge, so its blue letters show on the dark header. */
+.site-header .logo { display: inline-flex; align-items: center; gap: 8px; padding: 4px 12px; background: #fff; border-radius: var(--radius); color: var(--color-brand); font-weight: 800; }
+.logo img { display: block; height: 44px; width: auto; }
 
 .container { flex: 1; width: 100%; max-width: 1100px; margin: 0 auto; padding: var(--space); }
 
 .site-footer { padding: var(--space); text-align: center; color: var(--color-muted); border-top: 1px solid var(--color-border); }
+.site-footer p { margin: 4px 0; }
+.site-footer a { color: inherit; }
+.footer-note { font-size: 0.85rem; }
+
+/* Demo-store notice at the top of EVERY page (customer, admin and 404), written once here.
+   It is CSS, not JavaScript, so it also shows on pages without scripts, like 404.html. */
+body::before {
+  content: "Demo store – school project for SODV1251. Not a real store, no real payments.";
+  padding: 6px var(--space);
+  background: #fef3c7;
+  color: #78350f;
+  font-size: 0.85rem;
+  text-align: center;
+}
 
 /* ---------- Shared pieces ---------- */
 .status { color: var(--color-muted); }
