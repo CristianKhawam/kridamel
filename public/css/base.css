@@ -94,3 +94,25 @@ body {
 .table th, .table td { padding: 10px 8px; border-bottom: 1px solid var(--color-border); text-align: left; vertical-align: top; }
 .table th { font-size: 0.85rem; color: var(--color-muted); }
 .table .right { text-align: right; }
+
+/* ---------- Shared by customer and admin pages: filter forms, pagination, totals, status timeline ---------- */
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: var(--space);
+  margin-bottom: var(--space);
+}
+.filters label { display: flex; flex-direction: column; gap: 4px; font-size: 0.9rem; }
+.filters label.checkbox { flex-direction: row; align-items: center; }
+.filters input[type="number"] { width: 90px; }
+.filters input,
+.filters select { padding: 8px; border: 1px solid var(--color-border); border-radius: var(--radius); }
+
+.pagination { display: flex; gap: var(--space); justify-content: center; align-items: center; }
+
+.totals { display: grid; grid-template-columns: 1fr auto; gap: 6px; }
+.totals dd { margin: 0; text-align: right; }
+.totals dt:last-of-type, .totals dd:last-of-type { font-weight: 700; font-size: 1.1rem; }
+
+.timeline { padding-left: 18px; display: grid; gap: 8px; }

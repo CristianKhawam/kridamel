@@ -7,6 +7,7 @@ document.getElementById('site-header').innerHTML = `
   <a class="logo" href="/admin/">KRIDAMEL ADMIN</a>
   <nav>
     <a href="/admin/">Dashboard</a>
+    <a href="/admin/orders.html">Orders</a>
     <a href="/customer/">View store</a>
     <button id="logout" class="link-button" type="button">Log out</button>
   </nav>`;
