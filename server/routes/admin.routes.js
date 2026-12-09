@@ -4,6 +4,7 @@ const { requireRole } = require('../middleware/requireRole');
 const { getStats } = require('../controllers/admin.controller');
 const adminOrders = require('../controllers/adminOrders.controller');
 const inventory = require('../controllers/inventory.controller');
+const adminProducts = require('../controllers/adminProducts.controller');
 
 const router = express.Router();
 
@@ -16,6 +17,12 @@ router.get('/stats', getStats); // GET   /api/admin/stats
 router.get('/orders', adminOrders.listOrders); // GET   /api/admin/orders
 router.get('/orders/:id', adminOrders.getOrder); // GET   /api/admin/orders/:id
 router.patch('/orders/:id/status', adminOrders.updateStatus); // PATCH /api/admin/orders/:id/status
+
+router.get('/products', adminProducts.listProducts); // GET   /api/admin/products
+router.get('/products/form-options', adminProducts.formOptions); // GET   /api/admin/products/form-options
+router.get('/products/:id', adminProducts.getProduct); // GET   /api/admin/products/:id
+router.post('/products', adminProducts.createProduct); // POST  /api/admin/products
+router.put('/products/:id', adminProducts.updateProduct); // PUT   /api/admin/products/:id
 
 router.get('/inventory', inventory.listInventory); // GET   /api/admin/inventory
 router.post('/inventory/adjustments', inventory.adjustStock); // POST  /api/admin/inventory/adjustments

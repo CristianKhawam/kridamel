@@ -7,6 +7,7 @@ document.getElementById('site-header').innerHTML = `
   <a class="logo" href="/admin/"><img src="/images/logo.png" alt="KRIDAMEL" width="96" height="44"> Admin</a>
   <nav>
     <a href="/admin/">Dashboard</a>
+    <a href="/admin/products.html">Products</a>
     <a href="/admin/orders.html">Orders</a>
     <a href="/admin/inventory.html">Inventory</a>
     <a href="/customer/">View store</a>
