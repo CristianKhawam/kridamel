@@ -5,6 +5,7 @@ const { getStats } = require('../controllers/admin.controller');
 const adminOrders = require('../controllers/adminOrders.controller');
 const inventory = require('../controllers/inventory.controller');
 const adminProducts = require('../controllers/adminProducts.controller');
+const catalog = require('../controllers/adminCatalog.controller');
 
 const router = express.Router();
 
@@ -23,6 +24,21 @@ router.get('/products/form-options', adminProducts.formOptions); // GET   /api/a
 router.get('/products/:id', adminProducts.getProduct); // GET   /api/admin/products/:id
 router.post('/products', adminProducts.createProduct); // POST  /api/admin/products
 router.put('/products/:id', adminProducts.updateProduct); // PUT   /api/admin/products/:id
+
+// Categories, brands, tags and coupons: list, create (POST), edit (PUT). Unused tags can be deleted.
+router.get('/categories', catalog.listCategories);
+router.post('/categories', catalog.saveCategory);
+router.put('/categories/:id', catalog.saveCategory);
+router.get('/brands', catalog.listBrands);
+router.post('/brands', catalog.saveBrand);
+router.put('/brands/:id', catalog.saveBrand);
+router.get('/tags', catalog.listTags);
+router.post('/tags', catalog.saveTag);
+router.put('/tags/:id', catalog.saveTag);
+router.delete('/tags/:id', catalog.deleteTag);
+router.get('/coupons', catalog.listCoupons);
+router.post('/coupons', catalog.saveCoupon);
+router.put('/coupons/:id', catalog.saveCoupon);
 
 router.get('/inventory', inventory.listInventory); // GET   /api/admin/inventory
 router.post('/inventory/adjustments', inventory.adjustStock); // POST  /api/admin/inventory/adjustments

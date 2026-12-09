@@ -63,8 +63,12 @@
   margin-bottom: var(--space);
   padding: calc(var(--space) * 2);
   border-radius: var(--radius);
-  background: var(--theme, var(--color-accent));
+  /* The banner image (if the category has one) sits on the right, over the theme colour. */
+  background: var(--banner-image, none) right var(--space) center / auto 80% no-repeat, var(--theme, var(--color-accent));
   color: #fff;
+}
+@media (max-width: 600px) {
+  .banner { background-size: 0 0, auto; } /* phones: no room for the image next to the text */
 }
 .banner h1 { margin: 0 0 8px; }
 .banner p { margin: 0; }

@@ -13,6 +13,9 @@ function showCategory(category) {
   document.title = `${category.name} · KRIDAMEL`;
   const banner = document.getElementById('banner');
   banner.style.setProperty('--theme', category.themeColor);
+  // The banner image saved in the admin panel (a subcategory without one uses its parent's).
+  const bannerImage = category.bannerImageUrl || category.parent?.bannerImageUrl;
+  if (bannerImage) banner.style.setProperty('--banner-image', `url("${bannerImage}")`);
   banner.hidden = false;
   document.getElementById('category-name').textContent = category.name;
   document.getElementById('category-description').textContent = category.description || '';

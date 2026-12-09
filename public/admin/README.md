@@ -10,9 +10,9 @@ Same structure as `customer/`: copy `_template.html` and follow the steps in `pu
 |---|---|
 | Dashboard | `index.html` ✔ (stats) |
 | Products / product form | `products.html` ✔, `product-edit.html` ✔ |
-| Categories | `categories.html` |
-| Brands and tags | `brands-tags.html` |
-| Coupons | `coupons.html` |
+| Categories | `categories.html` ✔ |
+| Brands and tags | `brands-tags.html` ✔ |
+| Coupons | `coupons.html` ✔ |
 | Inventory | `inventory.html` ✔ |
 | Orders / order detail | `orders.html` ✔, `order-detail.html` ✔ |
 | Reports (printable) | `reports.html` |
