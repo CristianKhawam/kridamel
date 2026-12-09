@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <title>Brands and tags · KRIDAMEL Admin</title>
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/admin/css/admin.css">
+</head>
+<body>
+  <header id="site-header" class="site-header"></header>
+
+  <main class="container">
+    <h1>Brands and tags</h1>
+
+    <div class="two-columns">
+      <section>
+        <h2>Brands</h2>
+        <p id="brand-status" class="status" role="status"></p>
+        <div class="table-wrap">
+          <table class="table">
+            <thead><tr><th>Brand</th><th>Status</th><th></th></tr></thead>
+            <tbody id="brand-rows"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <aside class="card">
+        <h2 id="brand-title">New brand</h2>
+        <form id="brand-form" class="form" novalidate>
+          <label>Name <input name="name" maxlength="60" required></label>
+          <label>Logo URL (optional) <input name="logoUrl"></label>
+          <label class="choice"><input name="isActive" type="checkbox" checked> Active</label>
+          <div class="form-actions">
+            <button class="btn" type="submit">Save brand</button>
+            <button class="btn secondary new" type="button">New brand</button>
+          </div>
+          <p class="status form-status" role="status"></p>
+        </form>
+      </aside>
+    </div>
+
+    <div class="two-columns">
+      <section>
+        <h2>Tags</h2>
+        <p id="tag-status" class="status" role="status"></p>
+        <div class="table-wrap">
+          <table class="table">
+            <thead><tr><th>Tag</th><th>Slug</th><th></th></tr></thead>
+            <tbody id="tag-rows"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <aside class="card">
+        <h2 id="tag-title">New tag</h2>
+        <form id="tag-form" class="form" novalidate>
+          <label>Name <input name="name" maxlength="40" required></label>
+          <label>Slug (empty = made from the name) <input name="slug" maxlength="40"></label>
+          <div class="form-actions">
+            <button class="btn" type="submit">Save tag</button>
+            <button class="btn secondary new" type="button">New tag</button>
+          </div>
+          <p class="status form-status" role="status"></p>
+        </form>
+      </aside>
+    </div>
+  </main>
+
+  <footer id="site-footer" class="site-footer"></footer>
+
+  <script src="/js/api.js"></script>
+  <script src="/admin/js/layout.js"></script>
+  <script src="/admin/js/brands-tags.js"></script>
+</body>
+</html>

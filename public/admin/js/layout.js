@@ -8,6 +8,9 @@ document.getElementById('site-header').innerHTML = `
   <nav>
     <a href="/admin/">Dashboard</a>
     <a href="/admin/products.html">Products</a>
+    <a href="/admin/categories.html">Categories</a>
+    <a href="/admin/brands-tags.html">Brands &amp; tags</a>
+    <a href="/admin/coupons.html">Coupons</a>
     <a href="/admin/orders.html">Orders</a>
     <a href="/admin/inventory.html">Inventory</a>
     <a href="/customer/">View store</a>

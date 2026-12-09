@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <title>Categories · KRIDAMEL Admin</title>
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/admin/css/admin.css">
+</head>
+<body>
+  <header id="site-header" class="site-header"></header>
+
+  <main class="container">
+    <h1>Categories</h1>
+
+    <div class="two-columns">
+      <section>
+        <p id="status" class="status" role="status"></p>
+        <div class="table-wrap">
+          <table class="table">
+            <thead><tr><th>Category</th><th>Slug</th><th>Colour</th><th>Status</th><th></th></tr></thead>
+            <tbody id="rows"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <aside class="card">
+        <h2 id="form-title">New category</h2>
+        <form id="category-form" class="form" novalidate>
+          <label>Name <input name="name" maxlength="60" required></label>
+          <label>Slug (empty = made from the name) <input name="slug" maxlength="60"></label>
+          <label>Parent
+            <select name="parent"><option value="">None (top-level category)</option></select>
+          </label>
+          <label>Description <textarea name="description" rows="2" maxlength="300"></textarea></label>
+          <label>Theme colour (banner, cards) <input name="themeColor" type="color" value="#2b4c7e"></label>
+          <label>Card image URL (home page) <input name="cardImageUrl" placeholder="/images/clothing.svg"></label>
+          <label>Banner image URL (category page) <input name="bannerImageUrl" placeholder="/images/clothing.svg"></label>
+          <label class="choice"><input name="isActive" type="checkbox" checked> Active (visible in the store)</label>
+          <div class="form-actions">
+            <button class="btn" type="submit">Save category</button>
+            <button id="new" class="btn secondary" type="button">New category</button>
+          </div>
+          <p id="form-status" class="status" role="status"></p>
+        </form>
+      </aside>
+    </div>
+  </main>
+
+  <footer id="site-footer" class="site-footer"></footer>
+
+  <script src="/js/api.js"></script>
+  <script src="/admin/js/layout.js"></script>
+  <script src="/admin/js/categories.js"></script>
+</body>
+</html>
