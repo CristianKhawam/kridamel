@@ -9,7 +9,7 @@ Same structure as `customer/`: copy `_template.html` and follow the steps in `pu
 | Page | File |
 |---|---|
 | Dashboard | `index.html` ✔ (stats) |
-| Products / product form | `products.html`, `product-edit.html` |
+| Products / product form | `products.html` ✔, `product-edit.html` ✔ |
 | Categories | `categories.html` |
 | Brands and tags | `brands-tags.html` |
 | Coupons | `coupons.html` |

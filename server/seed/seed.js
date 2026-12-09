@@ -61,7 +61,7 @@ async function seed() {
       tags: tagSlugs.map(tagId),
       price,
       salePrice: salePrice || undefined,
-      images: [`/images/${subcategoryToTop[sub]}.svg`],
+      images: [`/images/products/${subcategoryToTop[sub]}.jpg`], // a .webp copy sits next to it
       variants,
       isFeatured,
       soldCount,

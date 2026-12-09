@@ -28,19 +28,17 @@ function selectedVariant() {
 function showProduct() {
   document.title = `${product.name} · KRIDAMEL`;
 
-  // Gallery: main image + thumbnails when there is more than one image.
+  // Gallery: main image + thumbnails when there is more than one image (WebP with a JPG fallback, see product-card.js).
   const mainImage = document.getElementById('main-image');
-  mainImage.src = product.images[0];
-  mainImage.alt = product.name;
+  const showImage = (url) => mainImage.replaceChildren(productImage(url, product.name));
+  showImage(product.images[0]);
   if (product.images.length > 1) {
-    const thumbs = product.images.map((url) => {
+    const thumbs = product.images.map((url, i) => {
       const button = document.createElement('button');
       button.type = 'button';
-      const img = document.createElement('img');
-      img.src = url;
-      img.alt = '';
-      button.append(img);
-      button.addEventListener('click', () => { mainImage.src = url; });
+      button.setAttribute('aria-label', `Show image ${i + 1}`);
+      button.append(productImage(url, ''));
+      button.addEventListener('click', () => showImage(url));
       return button;
     });
     document.getElementById('thumbnails').replaceChildren(...thumbs);

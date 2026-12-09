@@ -16,6 +16,7 @@
 }
 
 * { box-sizing: border-box; }
+picture { display: block; } /* <picture> wraps product photos (WebP + JPG); it should behave like the image */
 
 body {
   margin: 0;

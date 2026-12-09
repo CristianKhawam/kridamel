@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <title>Product · KRIDAMEL Admin</title>
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/admin/css/admin.css">
+</head>
+<body>
+  <header id="site-header" class="site-header"></header>
+
+  <main class="container">
+    <p><a href="/admin/products.html">← Products</a></p>
+    <h1 id="title">New product</h1>
+    <p id="status" class="status" role="status"></p>
+
+    <!-- product-edit.html = new product; product-edit.html?id=… = edit that product. -->
+    <form id="product-form" class="form wide" novalidate hidden>
+      <label>Name <input name="name" maxlength="120" required></label>
+      <label>Slug (the address in the store; empty = made from the name) <input name="slug" maxlength="120"></label>
+      <label>Description <textarea name="description" rows="3" maxlength="2000"></textarea></label>
+
+      <div class="form-row">
+        <label>Category <select name="category" required></select></label>
+        <label>Brand <select name="brand" required></select></label>
+      </div>
+
+      <div class="form-row">
+        <label>Price $ <input name="price" type="number" min="0.01" step="0.01" required></label>
+        <label>Sale price $ (optional) <input name="salePrice" type="number" min="0.01" step="0.01"></label>
+      </div>
+
+      <fieldset name="tags" class="checkboxes">
+        <legend>Tags</legend>
+        <div id="tag-list"></div>
+      </fieldset>
+
+      <label>Image URLs (one per line, the first one is the main image)
+        <textarea name="images" rows="3" required></textarea>
+        <small class="muted">Demo photos: /images/products/clothing.jpg, /images/products/electronics.jpg, /images/products/sports.jpg.
+          The store shows their WebP copy (same name, .webp) to browsers that support it.</small>
+      </label>
+
+      <label class="choice"><input name="isActive" type="checkbox" checked> Active (visible to customers)</label>
+      <label class="choice"><input name="isFeatured" type="checkbox"> Featured on the home page</label>
+
+      <fieldset name="variants" class="variants">
+        <legend>Variants (one per size / colour; each SKU only once)</legend>
+        <p class="muted">The stock of an existing variant changes on the <a href="/admin/inventory.html">Inventory</a> page, with a reason.</p>
+        <div class="table-wrap">
+          <table class="table">
+            <thead><tr><th>SKU</th><th>Size</th><th>Colour</th><th>Stock</th><th>Low stock at</th><th></th></tr></thead>
+            <tbody id="variant-rows"></tbody>
+          </table>
+        </div>
+        <button id="add-variant" class="btn secondary" type="button">+ Add variant</button>
+      </fieldset>
+
+      <button class="btn" type="submit">Save product</button>
+      <p id="save-status" class="status" role="status"></p>
+    </form>
+  </main>
+
+  <footer id="site-footer" class="site-footer"></footer>
+
+  <script src="/js/api.js"></script>
+  <script src="/admin/js/layout.js"></script>
+  <script src="/admin/js/product-edit.js"></script>
+</body>
+</html>

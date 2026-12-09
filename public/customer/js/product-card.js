@@ -1,16 +1,32 @@
-// Builds the product card used in every product grid (home, category, search).
+// Builds the product card used in every product grid (home, category, search),
+// and productImage() for product photos (also used by product.js).
 // Load it after /js/api.js (it uses formatPrice) and before the page script.
 // Text is set with textContent, so product data can never inject HTML.
+
+// A product photo. Our own photos (/images/products/name.jpg or .png) also have a WebP copy with the
+// same name (name.webp): browsers that support WebP download the smaller WebP file, and the rest
+// (a few old browsers) use the normal <img>. Other images are shown as they are.
+//   <picture><source type="image/webp" srcset="x.webp"><img src="x.jpg" alt="…"></picture>
+function productImage(url, alt) {
+  const img = document.createElement('img');
+  img.src = url;
+  img.alt = alt;
+  if (!/^\/images\/products\/.+\.(jpe?g|png)$/.test(url)) return img;
+  const source = document.createElement('source');
+  source.type = 'image/webp';
+  source.srcset = url.replace(/\.(jpe?g|png)$/, '.webp');
+  const picture = document.createElement('picture');
+  picture.append(source, img);
+  return picture;
+}
 
 function productCard(product) {
   const card = document.createElement('a');
   card.className = 'card product-card';
   card.href = `/customer/product.html?slug=${encodeURIComponent(product.slug)}`;
 
-  const image = document.createElement('img');
-  image.src = product.images[0];
-  image.alt = product.name;
-  image.loading = 'lazy';
+  const image = productImage(product.images[0], product.name);
+  (image.querySelector('img') || image).loading = 'lazy';
 
   const name = document.createElement('h3');
   name.textContent = product.name;
