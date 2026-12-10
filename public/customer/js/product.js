@@ -50,6 +50,16 @@ function showProduct() {
 
   document.getElementById('product-name').textContent = product.name;
   document.getElementById('product-brand').textContent = product.brand.name;
+
+  // Average rating from customers who bought it (see the order detail page).
+  const rating = document.getElementById('product-rating');
+  if (product.ratingCount) {
+    const count = `${product.ratingCount} rating${product.ratingCount === 1 ? '' : 's'}`;
+    rating.textContent = `★ ${product.ratingAvg.toFixed(1)} · ${count}`;
+    rating.setAttribute('aria-label', `Rated ${product.ratingAvg.toFixed(1)} out of 5, ${count}`);
+  } else {
+    rating.textContent = 'No ratings yet';
+  }
   document.getElementById('product-description').textContent = product.description || '';
 
   const price = document.getElementById('product-price');

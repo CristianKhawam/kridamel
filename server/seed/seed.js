@@ -10,6 +10,7 @@ const Brand = require('../models/Brand');
 const Tag = require('../models/Tag');
 const Product = require('../models/Product');
 const Coupon = require('../models/Coupon');
+const Rating = require('../models/Rating');
 const data = require('./data');
 
 // "Classic Flannel Shirt" → "classic-flannel-shirt"
@@ -24,7 +25,7 @@ async function seed() {
   for (const collection of await mongoose.connection.db.collections()) {
     await collection.deleteMany({});
   }
-  for (const Model of [User, Category, Brand, Tag, Product, Coupon]) {
+  for (const Model of [User, Category, Brand, Tag, Product, Coupon, Rating]) {
     await Model.syncIndexes();
   }
 
