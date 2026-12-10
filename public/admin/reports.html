@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <title>Reports · KRIDAMEL Admin</title>
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/admin/css/admin.css">
+</head>
+<body>
+  <header id="site-header" class="site-header"></header>
+
+  <main class="container reports">
+    <h1>Sales reports</h1>
+
+    <!-- A normal GET form: the dates stay in the URL. Not printed. -->
+    <form id="filters" class="filters no-print" method="get">
+      <label>From <input type="date" name="from"></label>
+      <label>To <input type="date" name="to"></label>
+      <button class="btn" type="submit">Show</button>
+      <button id="print" class="btn secondary" type="button">Print</button>
+    </form>
+
+    <p id="status" class="status" role="status"></p>
+
+    <div id="report" hidden>
+      <p id="period" class="period"></p>
+
+      <h2>Summary</h2>
+      <div id="summary" class="stats"></div>
+
+      <h2>Sales by day</h2>
+      <div class="table-wrap">
+        <table class="table">
+          <thead><tr><th>Day</th><th class="right">Orders</th><th class="right">Sales</th></tr></thead>
+          <tbody id="by-day"></tbody>
+        </table>
+      </div>
+
+      <h2>Best sellers</h2>
+      <div class="table-wrap">
+        <table class="table">
+          <thead><tr><th>Product</th><th class="right">Units</th><th class="right">Sales (before discounts and tax)</th></tr></thead>
+          <tbody id="best-sellers"></tbody>
+        </table>
+      </div>
+
+      <h2>Sales by category</h2>
+      <div class="table-wrap">
+        <table class="table">
+          <thead><tr><th>Category</th><th class="right">Units</th><th class="right">Sales (before discounts and tax)</th></tr></thead>
+          <tbody id="by-category"></tbody>
+        </table>
+      </div>
+
+      <h2>Inventory today</h2>
+      <div id="inventory" class="stats"></div>
+    </div>
+  </main>
+
+  <footer id="site-footer" class="site-footer"></footer>
+
+  <script src="/js/api.js"></script>
+  <script src="/admin/js/layout.js"></script>
+  <script src="/admin/js/reports.js"></script>
+</body>
+</html>

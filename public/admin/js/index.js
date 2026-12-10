@@ -22,7 +22,9 @@ async function loadDashboard() {
     document.getElementById('stats').replaceChildren(
       statCard('Active products', stats.products),
       statCard('Customers', stats.customers),
-      statCard('Variants low or out of stock', stats.lowStockVariants)
+      statCard('Variants low or out of stock', stats.lowStockVariants),
+      statCard('Open orders (to prepare)', stats.openOrders),
+      statCard(`Sales, last 30 days (${stats.ordersLast30Days} orders)`, formatPrice(stats.revenueLast30Days))
     );
     statusEl.textContent = `Welcome, ${admin.name}.`;
   } catch (err) {

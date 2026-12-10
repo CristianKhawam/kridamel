@@ -15,7 +15,7 @@ Same structure as `customer/`: copy `_template.html` and follow the steps in `pu
 | Coupons | `coupons.html` ✔ |
 | Inventory | `inventory.html` ✔ |
 | Orders / order detail | `orders.html` ✔, `order-detail.html` ✔ |
-| Reports (printable) | `reports.html` |
+| Reports (printable) | `reports.html` ✔ |
 
 ## Security
 
