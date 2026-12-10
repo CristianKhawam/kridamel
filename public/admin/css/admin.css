@@ -40,6 +40,22 @@ tr.inactive td { color: var(--color-muted); }
 .two-columns + .two-columns { margin-top: calc(var(--space) * 2); }
 .form input[type="color"] { padding: 2px; height: 40px; }
 
+/* ---------- reports.html ---------- */
+.period { color: var(--color-muted); }
+.reports h2 { margin-top: calc(var(--space) * 2); }
+
+/* Clean print layout: only the report, black on white, no menus, forms or buttons. */
+@media print {
+  body::before, .site-header, .site-footer, .no-print, .btn { display: none; }
+  body { color: #000; }
+  .container { max-width: none; padding: 0; }
+  .card { border-color: #999; }
+  .stats { grid-template-columns: repeat(3, 1fr); }
+  .table th, .table td { border-bottom-color: #999; padding: 4px 6px; }
+  .table-wrap { overflow: visible; }
+  h2, tr, .stat { break-inside: avoid; }
+}
+
 /* ---------- inventory.html ---------- */
 .stock-low td { background: #fffbeb; }
 .stock-out td { background: #fef2f2; }

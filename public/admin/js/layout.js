@@ -13,6 +13,7 @@ document.getElementById('site-header').innerHTML = `
     <a href="/admin/coupons.html">Coupons</a>
     <a href="/admin/orders.html">Orders</a>
     <a href="/admin/inventory.html">Inventory</a>
+    <a href="/admin/reports.html">Reports</a>
     <a href="/customer/">View store</a>
     <button id="logout" class="link-button" type="button">Log out</button>
   </nav>`;

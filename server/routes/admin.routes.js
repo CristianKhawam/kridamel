@@ -6,6 +6,7 @@ const adminOrders = require('../controllers/adminOrders.controller');
 const inventory = require('../controllers/inventory.controller');
 const adminProducts = require('../controllers/adminProducts.controller');
 const catalog = require('../controllers/adminCatalog.controller');
+const { getReports } = require('../controllers/reports.controller');
 
 const router = express.Router();
 
@@ -14,6 +15,7 @@ const router = express.Router();
 router.use(requireAuth, requireRole('admin'));
 
 router.get('/stats', getStats); // GET   /api/admin/stats
+router.get('/reports', getReports); // GET   /api/admin/reports?from=&to=
 
 router.get('/orders', adminOrders.listOrders); // GET   /api/admin/orders
 router.get('/orders/:id', adminOrders.getOrder); // GET   /api/admin/orders/:id
