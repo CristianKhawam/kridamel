@@ -17,11 +17,23 @@ const PRICE_RANGES = [
   ['$100 & up', '100', ''],
 ];
 
+// true for light colours like #fde68a (dark text reads better on them), false for dark ones like #2b4c7e.
+// Uses the standard "relative luminance" formula for colour contrast (WCAG).
+function isLightColor(hex) {
+  const [r, g, b] = [1, 3, 5].map((i) => {
+    const c = parseInt(hex.slice(i, i + 2), 16) / 255;
+    return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+  });
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b > 0.179;
+}
+
 // Banner, parent link and subcategory chips.
 function showCategory(category) {
   document.title = `${category.name} · KRIDAMEL`;
   const banner = document.getElementById('banner');
   banner.style.setProperty('--theme', category.themeColor);
+  // A light colour (chosen in the admin panel) gets dark text, so the banner is always readable.
+  if (category.themeColor && isLightColor(category.themeColor)) banner.style.color = '#111827';
   // The banner image saved in the admin panel (a subcategory without one uses its parent's).
   const bannerImage = category.bannerImageUrl || category.parent?.bannerImageUrl;
   if (bannerImage) banner.style.setProperty('--banner-image', `url("${bannerImage}")`);

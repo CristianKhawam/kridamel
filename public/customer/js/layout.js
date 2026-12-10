@@ -27,6 +27,10 @@ document.getElementById('site-footer').innerHTML = `
   <p class="footer-note">School project for SODV1251 – Bow Valley College. KRIDAMEL is not a real store:
     products, brands and prices are fictitious and no real payments are made.</p>`;
 
+// "Skip to content": the first thing the Tab key reaches, so keyboard users can jump over the menu.
+document.querySelector('main').id = 'main-content';
+document.body.insertAdjacentHTML('afterbegin', '<a class="skip-link" href="#main-content">Skip to content</a>');
+
 // Underline the menu link of the page we are on.
 for (const link of document.querySelectorAll('#site-header nav a')) {
   if (link.pathname + link.search === location.pathname + location.search) {

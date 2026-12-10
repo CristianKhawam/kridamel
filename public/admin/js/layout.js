@@ -20,6 +20,10 @@ document.getElementById('site-header').innerHTML = `
 
 document.getElementById('site-footer').textContent = 'KRIDAMEL Admin panel';
 
+// "Skip to content": the first thing the Tab key reaches, so keyboard users can jump over the menu.
+document.querySelector('main').id = 'main-content';
+document.body.insertAdjacentHTML('afterbegin', '<a class="skip-link" href="#main-content">Skip to content</a>');
+
 // Underline the menu link of the page we are on.
 for (const link of document.querySelectorAll('#site-header nav a')) {
   if (link.pathname === location.pathname) link.setAttribute('aria-current', 'page');
