@@ -1,7 +1,8 @@
 const mongoose = require('mongoose');
 
 // Top-level categories (Clothing, Electronics, Sports) have parent = null.
-// Subcategories (Men, Phones, Fitness…) point to their parent category.
+// Subcategories (Men, Phones, Fitness…) point to their parent category, up to three levels:
+// Clothing › Women › Dresses (checked in adminCatalog.controller.js).
 const categorySchema = new mongoose.Schema(
   {
     name: { type: String, required: true, trim: true },

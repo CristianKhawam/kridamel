@@ -38,6 +38,9 @@ const productSchema = new mongoose.Schema(
       ],
     },
     images: [String], // URLs; the first one is the main image
+    // Photos of each colour, so the product page shows only the photos of the colour picked.
+    // Optional: a product without it just shows `images`.
+    colorImages: [{ _id: false, color: { type: String, trim: true }, images: [String] }],
     variants: {
       type: [variantSchema],
       validate: { validator: (list) => list.length > 0, message: 'needs at least one variant' },

@@ -1,4 +1,4 @@
-// Script for product.html?slug=classic-flannel-shirt
+// Script for product.html?slug=classic-biker-leather-jacket
 // Shows the product and lets the customer pick a variant (colour, size…).
 // Each variant has its own stock, so the stock message and the button change with the selection.
 const slug = new URLSearchParams(location.search).get('slug');
@@ -27,22 +27,6 @@ function selectedVariant() {
 
 function showProduct() {
   document.title = `${product.name} · KRIDAMEL`;
-
-  // Gallery: main image + thumbnails when there is more than one image (WebP with a JPG fallback, see product-card.js).
-  const mainImage = document.getElementById('main-image');
-  const showImage = (url) => mainImage.replaceChildren(productImage(url, product.name));
-  showImage(product.images[0]);
-  if (product.images.length > 1) {
-    const thumbs = product.images.map((url, i) => {
-      const button = document.createElement('button');
-      button.type = 'button';
-      button.setAttribute('aria-label', `Show image ${i + 1}`);
-      button.append(productImage(url, ''));
-      button.addEventListener('click', () => showImage(url));
-      return button;
-    });
-    document.getElementById('thumbnails').replaceChildren(...thumbs);
-  }
 
   const categoryLink = document.getElementById('category-link');
   categoryLink.href = `/customer/category.html?slug=${encodeURIComponent(product.category.slug)}`;
@@ -88,9 +72,28 @@ function showProduct() {
     for (const name of attributeNames()) selected[name] = firstInStock.attributes[name];
   }
 
+  showGallery();
   showOptions();
   updateStock();
   document.getElementById('product').hidden = false;
+}
+
+// Gallery: main image + thumbnails when there is more than one (WebP with a JPG fallback, see product-card.js).
+// Only the photos of the chosen colour are shown; products without photos per colour use product.images.
+function showGallery() {
+  const images = product.colorImages?.find((c) => c.color === selected.color)?.images || product.images;
+  const mainImage = document.getElementById('main-image');
+  const showImage = (url) => mainImage.replaceChildren(productImage(url, `${product.name} ${selected.color || ''}`.trim()));
+  showImage(images[0]);
+  const thumbs = images.map((url, i) => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.setAttribute('aria-label', `Show image ${i + 1}`);
+    button.append(productImage(url, ''));
+    button.addEventListener('click', () => showImage(url));
+    return button;
+  });
+  document.getElementById('thumbnails').replaceChildren(...(images.length > 1 ? thumbs : []));
 }
 
 // One group of buttons per attribute. The chosen button gets aria-pressed="true".
@@ -110,6 +113,7 @@ function showOptions() {
       button.setAttribute('aria-pressed', String(selected[name] === value));
       button.addEventListener('click', () => {
         selected[name] = value;
+        if (name === 'color') showGallery();
         showOptions();
         updateStock();
       });

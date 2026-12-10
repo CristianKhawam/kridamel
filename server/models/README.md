@@ -7,10 +7,10 @@ One Mongoose model per MongoDB collection. The fields follow the database schema
 | Model | Collection | Notes |
 |---|---|---|
 | `User.js` | users | Unique email, role `customer` / `admin`, `passwordHash` hidden (`select: false` + removed from JSON) |
-| `Category.js` | categories | Top-level categories have `parent: null`; subcategories point to their parent. Unique `slug`, `themeColor` |
+| `Category.js` | categories | Top-level categories have `parent: null`; subcategories point to their parent, up to three levels (Clothing › Women › Dresses). Unique `slug`, `themeColor` |
 | `Brand.js` | brands | Fictitious brands, unique name |
 | `Tag.js` | tags | New Arrival, Best Seller, Sale |
-| `Product.js` | products | Price in cents, optional `salePrice` lower than `price`, embedded `variants` with their own `stock`, unique SKU, `currentPrice` (sale price or price, set automatically, used to filter and sort) |
+| `Product.js` | products | Price in cents, optional `salePrice` lower than `price`, embedded `variants` with their own `stock`, unique SKU, `images` + optional `colorImages` (photos per colour), `currentPrice` (sale price or price, set automatically, used to filter and sort) |
 | `Coupon.js` | coupons | `percent` or `fixed` discount, minimum subtotal, expiry, usage limit |
 | `Cart.js` | carts | One per user; only product, variant and quantity (prices are always read from the products) |
 | `Order.js` | orders | Copy of the items at the price paid, pickup/delivery, totals in cents, card brand + last 4, `status` and `statusHistory` |

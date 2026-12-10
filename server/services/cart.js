@@ -24,7 +24,8 @@ async function buildCart(userId, method = 'pickup') {
       productId: product._id,
       slug: product.slug,
       name: product.name,
-      image: product.images[0],
+      // The photo of the colour bought, so a Navy jacket does not show the Black one.
+      image: product.colorImages?.find((c) => c.color === variant.attributes?.color)?.images[0] || product.images[0],
       variantId: variant._id,
       sku: variant.sku,
       variantLabel: variantLabel(variant),

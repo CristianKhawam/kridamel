@@ -1,4 +1,4 @@
-// Script for admin/categories.html: list, create and edit categories (top-level and subcategories).
+// Script for admin/categories.html: list, create and edit categories (up to three levels: Clothing › Women › Dresses).
 // Categories are never deleted: unticking "Active" hides them (and their products) from the store.
 const statusEl = document.getElementById('status');
 const form = document.getElementById('category-form');
@@ -26,7 +26,7 @@ function categoryRow(category) {
   edit.addEventListener('click', () => startEditing(category));
 
   tr.append(
-    cell(category.parent ? `${category.parent.name} › ${category.name}` : category.name),
+    cell(categoryPath(category)),
     cell(category.slug),
     cell(swatch),
     cell(category.isActive ? 'Active' : 'Inactive'),
@@ -35,11 +35,15 @@ function categoryRow(category) {
   return tr;
 }
 
-// Only top-level categories can be parents (two levels: Clothing › Men).
+// "Clothing › Women › Dresses": the category with the ones above it.
+const categoryPath = (c) => [c.parent?.parent?.name, c.parent?.name, c.name].filter(Boolean).join(' › ');
+
+// Up to three levels (Clothing › Women › Dresses), so only the first two levels can be parents.
+// The server also checks the levels below the category being edited.
 function fillParents() {
   const select = form.elements.parent;
   select.length = 1; // keep "None"
-  for (const c of categories.filter((c) => !c.parent && c._id !== editing?._id)) select.add(new Option(c.name, c._id));
+  for (const c of categories.filter((c) => !c.parent?.parent && c._id !== editing?._id)) select.add(new Option(categoryPath(c), c._id));
 }
 
 function startEditing(category) {
