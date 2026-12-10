@@ -30,6 +30,11 @@ test('price range uses the current price (sale price when there is one)', () => 
   assert.deepStrictEqual(r.filter.currentPrice, { $gte: 1000, $lte: 5000 });
 });
 
+test('a minimum price above the maximum is swapped', () => {
+  const r = parseProductQuery({ minPrice: '5000', maxPrice: '1000' });
+  assert.deepStrictEqual(r.filter.currentPrice, { $gte: 1000, $lte: 5000 });
+});
+
 test('invalid values are reported, not ignored', () => {
   const r = parseProductQuery({ sort: 'cheapest', page: '0', limit: '100', minPrice: 'abc', brand: 'nope', inStock: 'yes' });
   const fields = r.errors.map((e) => e.field).sort();
