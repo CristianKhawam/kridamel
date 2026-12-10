@@ -41,7 +41,7 @@
           <p class="muted">Test cards: <b>4242 4242 4242 4242</b> is approved, <b>4000 0000 0000 0002</b> is declined. Any future date and any 3 digits work.</p>
           <label>Card number <input name="payment.cardNumber" inputmode="numeric" autocomplete="off"></label>
           <div class="form-row">
-            <label>Expiry (MM/YY) <input name="payment.expiry" placeholder="12/28" autocomplete="off"></label>
+            <label>Expiry (MM/YY) <input name="payment.expiry" placeholder="12/28" inputmode="numeric" maxlength="5" autocomplete="off"></label>
             <label>CVV <input name="payment.cvv" inputmode="numeric" maxlength="4" autocomplete="off"></label>
           </div>
         </fieldset>

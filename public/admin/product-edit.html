@@ -40,9 +40,9 @@
       </fieldset>
 
       <label>Image URLs (one per line, the first one is the main image)
-        <textarea name="images" rows="3" required></textarea>
-        <small class="muted">Demo photos look like /images/products/classic-biker-leather-jacket/black-1.jpg.
-          The store shows their WebP copy (same name, .webp) to browsers that support it.</small>
+        <textarea name="images" rows="3" required data-photo-field></textarea>
+        <small class="muted">Upload a photo from your computer, pick one from the photo library, or paste a URL.
+          Demo products have their own photos for each colour; if you change this list, these photos are shown for every colour.</small>
       </label>
 
       <label class="choice"><input name="isActive" type="checkbox" checked> Active (visible to customers)</label>
@@ -69,6 +69,7 @@
 
   <script src="/js/api.js"></script>
   <script src="/admin/js/layout.js"></script>
+  <script src="/admin/js/photo-picker.js"></script>
   <script src="/admin/js/product-edit.js"></script>
 </body>
 </html>

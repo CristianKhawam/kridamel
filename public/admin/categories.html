@@ -37,8 +37,8 @@
           </label>
           <label>Description <textarea name="description" rows="2" maxlength="300"></textarea></label>
           <label>Theme colour (banner, cards) <input name="themeColor" type="color" value="#2b4c7e"></label>
-          <label>Card image URL (home page) <input name="cardImageUrl" placeholder="/images/clothing.svg"></label>
-          <label>Banner image URL (category page) <input name="bannerImageUrl" placeholder="/images/clothing.svg"></label>
+          <label>Card image URL (home page) <input name="cardImageUrl" placeholder="/images/clothing.svg" data-photo-field></label>
+          <label>Banner image URL (category page) <input name="bannerImageUrl" placeholder="/images/clothing.svg" data-photo-field></label>
           <label class="choice"><input name="isActive" type="checkbox" checked> Active (visible in the store)</label>
           <div class="form-actions">
             <button class="btn" type="submit">Save category</button>
@@ -54,6 +54,7 @@
 
   <script src="/js/api.js"></script>
   <script src="/admin/js/layout.js"></script>
+  <script src="/admin/js/photo-picker.js"></script>
   <script src="/admin/js/categories.js"></script>
 </body>
 </html>

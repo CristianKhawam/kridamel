@@ -80,17 +80,22 @@ function showProduct() {
 
 // Gallery: main image + thumbnails when there is more than one (WebP with a JPG fallback, see product-card.js).
 // Only the photos of the chosen colour are shown; products without photos per colour use product.images.
+// Changing the colour keeps the same view (photo 3 of Black → photo 3 of Pink), if that colour has it.
+let photoNumber = 0;
 function showGallery() {
   const images = product.colorImages?.find((c) => c.color === selected.color)?.images || product.images;
   const mainImage = document.getElementById('main-image');
-  const showImage = (url) => mainImage.replaceChildren(productImage(url, `${product.name} ${selected.color || ''}`.trim()));
-  showImage(images[0]);
+  const showImage = (i) => {
+    photoNumber = i;
+    mainImage.replaceChildren(productImage(images[i], `${product.name} ${selected.color || ''}`.trim()));
+  };
+  showImage(Math.min(photoNumber, images.length - 1));
   const thumbs = images.map((url, i) => {
     const button = document.createElement('button');
     button.type = 'button';
     button.setAttribute('aria-label', `Show image ${i + 1}`);
     button.append(productImage(url, ''));
-    button.addEventListener('click', () => showImage(url));
+    button.addEventListener('click', () => showImage(i));
     return button;
   });
   document.getElementById('thumbnails').replaceChildren(...(images.length > 1 ? thumbs : []));

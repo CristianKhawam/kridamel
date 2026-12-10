@@ -81,13 +81,30 @@ form.addEventListener('submit', async (event) => {
     sessionStorage.setItem('lastOrder', JSON.stringify(order)); // read by the confirmation page
     location.href = '/customer/order-confirmation.html';
   } catch (err) {
-    // 400 → messages next to the fields; 402 → card declined; 409 → not enough stock.
-    showError(err.status === 402 ? `${err.message} (Tip: use 4242 4242 4242 4242.)` : err.message);
-    showFieldErrors(form, err.details);
+    // 400 → messages next to the fields; 402 → card declined (shown next to the card number);
+    // 409 → not enough stock. The message also stays at the top for screen readers.
+    const details = err.status === 402
+      ? [{ field: 'payment.cardNumber', message: `${err.message} Tip: use 4242 4242 4242 4242.` }]
+      : err.details || [];
+    showError(err.status === 402 ? details[0].message : err.message);
+    showFieldErrors(form, details);
+    // Take the customer to the problem: the first wrong field, or the message at the top.
+    const firstWrong = form.querySelector('[aria-invalid="true"]');
+    if (firstWrong) firstWrong.focus();
+    else statusEl.scrollIntoView({ block: 'center' });
     if (err.status === 409) loadSummary().catch(() => {});
     placeButton.disabled = false;
     placeButton.textContent = 'Place order';
   }
+});
+
+// Expiry: the "/" appears by itself after the 2 digits of the month ("1228" → "12/28").
+// Only while typing forward, so Backspace can still delete it.
+const expiry = form.elements['payment.expiry'];
+expiry.addEventListener('input', (event) => {
+  const digits = expiry.value.replace(/\D/g, '').slice(0, 4);
+  const typing = event.inputType?.startsWith('insert');
+  expiry.value = digits.length > 2 || (digits.length === 2 && typing) ? `${digits.slice(0, 2)}/${digits.slice(2)}` : digits;
 });
 
 async function loadCheckout() {

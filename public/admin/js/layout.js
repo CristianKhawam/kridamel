@@ -18,7 +18,16 @@ document.getElementById('site-header').innerHTML = `
     <button id="logout" class="link-button" type="button">Log out</button>
   </nav>`;
 
-document.getElementById('site-footer').textContent = 'KRIDAMEL Admin panel';
+// Same team and school note as the customer footer (customer/js/layout.js).
+document.getElementById('site-footer').innerHTML = `
+  <p>© 2026 KRIDAMEL · Admin panel · Prices in CAD</p>
+  <p>Website by
+    <a href="https://github.com/CristianKhawam" target="_blank" rel="noopener">Cristian Khawam</a>,
+    <a href="https://github.com/dima-hadla" target="_blank" rel="noopener">Dima Hadla</a> &amp;
+    <a href="https://github.com/ArnaudArmel" target="_blank" rel="noopener">Arnaud Armel</a>
+    · <a href="https://github.com/CristianKhawam/kridamel" target="_blank" rel="noopener">Source code on GitHub</a></p>
+  <p class="footer-note">School project for SODV1251 – Bow Valley College. KRIDAMEL is not a real store:
+    products, brands and prices are fictitious and no real payments are made.</p>`;
 
 // "Skip to content": the first thing the Tab key reaches, so keyboard users can jump over the menu.
 document.querySelector('main').id = 'main-content';
