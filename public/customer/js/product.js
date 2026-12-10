@@ -71,10 +71,11 @@ function showProduct() {
   });
   document.getElementById('product-tags').replaceChildren(...tags);
 
-  // If an attribute has only one value (e.g. one colour), choose it automatically.
-  for (const name of attributeNames()) {
-    const values = valuesOf(name);
-    if (values.length === 1) selected[name] = values[0];
+  // Start with the first variant that is in stock already selected (its colour and size).
+  // If every variant is out of stock, nothing is selected and the page says "Out of stock".
+  const firstInStock = product.variants.find((v) => v.stock > 0);
+  if (firstInStock) {
+    for (const name of attributeNames()) selected[name] = firstInStock.attributes[name];
   }
 
   showOptions();
@@ -109,17 +110,32 @@ function showOptions() {
   document.getElementById('options').replaceChildren(...groups);
 }
 
+// What is still missing, e.g. "Please choose a size." or "" when everything is chosen.
+function missingChoiceMessage() {
+  const missing = attributeNames().filter((name) => !selected[name]).map((name) => LABELS[name].toLowerCase());
+  return missing.length ? `Please choose a ${missing.join(' and a ')}.` : '';
+}
+
 // Stock message + enable/disable "Add to cart" for the selected variant.
 function updateStock() {
   const stockEl = document.getElementById('stock');
   const button = document.getElementById('add-to-cart');
   const quantity = document.getElementById('quantity');
+  const message = document.getElementById('cart-message');
   const variant = selectedVariant();
 
   stockEl.className = 'stock';
-  if (!variant) {
-    const missing = attributeNames().filter((name) => !selected[name]).map((name) => LABELS[name].toLowerCase());
-    stockEl.textContent = `Choose a ${missing.join(' and ')}.`;
+  message.className = 'status';
+  message.textContent = '';
+  if (!product.variants.some((v) => v.stock > 0)) {
+    stockEl.textContent = 'Out of stock'; // every variant: nothing can be chosen
+    stockEl.classList.add('out');
+    button.disabled = true;
+  } else if (!variant) {
+    // The message goes next to the button, so the customer sees what is missing.
+    stockEl.textContent = '';
+    message.textContent = missingChoiceMessage();
+    message.classList.add('error');
     button.disabled = true;
   } else if (variant.stock === 0) {
     stockEl.textContent = 'Out of stock';
