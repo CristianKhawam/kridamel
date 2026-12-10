@@ -162,3 +162,8 @@ fieldset.form legend { font-weight: 700; padding: 0 4px; }
 
 /* ---------- order-detail.html ---------- */
 .order-detail h1 { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.rate { grid-column: 1 / -1; }
+.rate select { padding: 6px; margin-right: 8px; }
+
+/* ---------- product.html: rating ---------- */
+.rating { color: #92400e; margin: 4px 0 0; }
