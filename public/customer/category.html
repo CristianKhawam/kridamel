@@ -24,15 +24,15 @@
     <nav id="subcategories" class="chips" aria-label="Subcategories"></nav>
 
     <!-- A normal GET form: submitting it reloads this page with the filters in the URL. -->
-    <form id="filters" class="filters" method="get" hidden>
+    <form id="filters" class="filters" method="get" novalidate hidden>
       <input type="hidden" name="slug">
       <label>Brand
         <select name="brand">
           <option value="">All brands</option>
         </select>
       </label>
-      <label>Min $ <input type="number" name="min" min="0" step="1" inputmode="numeric"></label>
-      <label>Max $ <input type="number" name="max" min="0" step="1" inputmode="numeric"></label>
+      <label>Min $ <input type="number" name="min" min="0" step="0.01" inputmode="decimal"></label>
+      <label>Max $ <input type="number" name="max" min="0" step="0.01" inputmode="decimal"></label>
       <label class="checkbox"><input type="checkbox" name="inStock" value="true"> In stock only</label>
       <label>Sort
         <select name="sort">
@@ -46,6 +46,9 @@
       <button class="btn" type="submit">Apply</button>
       <a id="clear-filters" href="#">Clear</a>
     </form>
+
+    <!-- Quick price ranges: links that keep the other filters (built by the script). -->
+    <nav id="price-ranges" class="chips" aria-label="Price ranges"></nav>
 
     <p id="status" class="status" role="status"></p>
     <div id="products" class="product-grid"></div>

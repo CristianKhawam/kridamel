@@ -45,8 +45,9 @@ function parseProductQuery(query) {
   if (query.featured === 'true') filter.isFeatured = true;
 
   // Price range in cents, on the price the customer pays now (sale price if there is one).
-  const minPrice = wholeNumber('minPrice', 0);
-  const maxPrice = wholeNumber('maxPrice', 0);
+  let minPrice = wholeNumber('minPrice', 0);
+  let maxPrice = wholeNumber('maxPrice', 0);
+  if (minPrice > maxPrice) [minPrice, maxPrice] = [maxPrice, minPrice]; // min 50, max 10 → 10 to 50
   if (minPrice !== undefined || maxPrice !== undefined) {
     filter.currentPrice = {};
     if (minPrice !== undefined) filter.currentPrice.$gte = minPrice;
@@ -117,7 +118,12 @@ exports.listProducts = async (req, res, next) => {
       filter.tags = tag._id;
     }
 
-    const [items, total] = await Promise.all([
+    // The real cheapest and most expensive price with these filters, IGNORING the price filter itself,
+    // so the page can limit its min/max boxes to it (a max of $999 becomes the real maximum).
+    const { currentPrice, ...withoutPrice } = filter;
+    const priceOf = (direction) => Product.findOne(withoutPrice).sort({ currentPrice: direction }).select('currentPrice').lean();
+
+    const [items, total, cheapest, priciest] = await Promise.all([
       Product.find(filter)
         .sort(sort)
         .skip((page - 1) * limit)
@@ -126,9 +132,12 @@ exports.listProducts = async (req, res, next) => {
         .populate('category', 'name slug')
         .lean(),
       Product.countDocuments(filter),
+      priceOf(1),
+      priceOf(-1),
     ]);
 
-    res.json({ items, page, totalPages: Math.ceil(total / limit), total });
+    const priceRange = cheapest ? { min: cheapest.currentPrice, max: priciest.currentPrice } : null; // cents
+    res.json({ items, page, totalPages: Math.ceil(total / limit), total, priceRange });
   } catch (err) {
     next(err);
   }

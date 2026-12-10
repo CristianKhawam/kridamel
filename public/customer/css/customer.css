@@ -83,6 +83,7 @@
   text-decoration: none;
 }
 .chip:hover { border-color: var(--color-accent); }
+.chip[aria-current="true"] { border-color: var(--color-accent); background: var(--color-accent); color: #fff; }
 
 
 /* ---------- product.html ---------- */

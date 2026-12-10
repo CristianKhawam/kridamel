@@ -7,6 +7,15 @@ const PAGE_SIZE = 8; // products per page
 
 const statusEl = document.getElementById('status');
 const form = document.getElementById('filters');
+let priceRange = null; // real cheapest and most expensive price in dollars, e.g. { min: 19, max: 500 }
+
+// Quick price ranges in dollars: [text, min, max] ('' = no limit).
+const PRICE_RANGES = [
+  ['Under $25', '', '24.99'],
+  ['$25 – $50', '25', '49.99'],
+  ['$50 – $100', '50', '99.99'],
+  ['$100 & up', '100', ''],
+];
 
 // Banner, parent link and subcategory chips.
 function showCategory(category) {
@@ -51,6 +60,67 @@ function fillForm(brands) {
   form.elements.sort.value = params.get('sort') || 'newest';
   document.getElementById('clear-filters').href = `?slug=${encodeURIComponent(slug)}`;
   form.hidden = false;
+}
+
+// Keeps the min/max boxes sensible: a max above the real maximum becomes the real maximum (999 → 500),
+// a min below the real minimum becomes the real minimum, and a min greater than the max is swapped.
+// The server checks the numbers again; this only helps the customer.
+function fixPriceInputs() {
+  const { min, max } = form.elements;
+  if (priceRange && min.value !== '' && Number(min.value) < priceRange.min) min.value = priceRange.min;
+  if (priceRange && max.value !== '' && Number(max.value) > priceRange.max) max.value = priceRange.max;
+  if (min.value !== '' && max.value !== '' && Number(min.value) > Number(max.value)) {
+    [min.value, max.value] = [max.value, min.value];
+  }
+}
+form.addEventListener('submit', fixPriceInputs); // runs before the browser builds the new URL
+
+// After fixing the boxes, put the same values in the page URL (without reloading).
+// Returns true if something changed, so the products are asked for again.
+function syncPriceParams() {
+  let changed = false;
+  for (const name of ['min', 'max']) {
+    const value = form.elements[name].value;
+    if ((params.get(name) || '') !== value) {
+      if (value) params.set(name, value);
+      else params.delete(name);
+      changed = true;
+    }
+  }
+  if (changed) history.replaceState(null, '', `?${params}`);
+  return changed;
+}
+
+// Shows the real range in the boxes ("from $19", "to $500") and limits their arrows to it.
+function showPriceRange(rangeInCents) {
+  if (!rangeInCents) return;
+  priceRange = { min: Math.floor(rangeInCents.min / 100), max: Math.ceil(rangeInCents.max / 100) };
+  const { min, max } = form.elements;
+  for (const input of [min, max]) {
+    input.min = priceRange.min;
+    input.max = priceRange.max;
+  }
+  min.placeholder = `from ${priceRange.min}`;
+  max.placeholder = `to ${priceRange.max}`;
+}
+
+// The quick price range links. Each one keeps the other filters and goes back to page 1.
+function showPriceRanges() {
+  const links = PRICE_RANGES.map(([text, min, max]) => {
+    const copy = new URLSearchParams(params);
+    copy.delete('page');
+    for (const [name, value] of [['min', min], ['max', max]]) {
+      if (value) copy.set(name, value);
+      else copy.delete(name);
+    }
+    const link = document.createElement('a');
+    link.className = 'chip';
+    link.href = `?${copy}`;
+    link.textContent = text;
+    if ((params.get('min') || '') === min && (params.get('max') || '') === max) link.setAttribute('aria-current', 'true');
+    return link;
+  });
+  document.getElementById('price-ranges').replaceChildren(...links);
 }
 
 // Turns the page URL into the API query. The form uses dollars; the API uses cents.
@@ -99,7 +169,14 @@ async function loadCategoryPage() {
     showCategory(category);
     fillForm(brands);
 
-    const result = await api(`/api/products?${apiQuery()}`);
+    fixPriceInputs(); // swaps min and max if needed
+    syncPriceParams();
+    let result = await api(`/api/products?${apiQuery()}`);
+    showPriceRange(result.priceRange);
+    fixPriceInputs(); // now it knows the real range: 999 → 500
+    if (syncPriceParams()) result = await api(`/api/products?${apiQuery()}`);
+    showPriceRanges();
+
     showProducts(document.getElementById('products'), result.items, 'No products match these filters.');
     showPagination(result.page, result.totalPages);
     statusEl.textContent = `${result.total} product${result.total === 1 ? '' : 's'}`;
