@@ -72,7 +72,7 @@
 }
 .banner h1 { margin: 0 0 8px; }
 .banner p { margin: 0; }
-.parent-link { color: #fff; }
+.parent-link { color: inherit; }
 
 .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: var(--space); }
 .chip {
