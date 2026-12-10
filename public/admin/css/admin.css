@@ -40,6 +40,20 @@ tr.inactive td { color: var(--color-muted); }
 .two-columns + .two-columns { margin-top: calc(var(--space) * 2); }
 .form input[type="color"] { padding: 2px; height: 40px; }
 
+/* ---------- Photo buttons and photo library (photo-picker.js) ---------- */
+.photo-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.photo-library { width: min(900px, 95vw); max-height: 85vh; border: 1px solid var(--color-border); border-radius: var(--radius); padding: var(--space); }
+.photo-library::backdrop { background: rgb(0 0 0 / 0.5); }
+.photo-library-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.photo-library label { display: flex; flex-direction: column; gap: 4px; font-weight: 600; margin: var(--space) 0 0; }
+.photo-library input { padding: 10px; border: 1px solid var(--color-border); border-radius: var(--radius); font: inherit; }
+.photo-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 8px; }
+.photo-grid button { padding: 0; border: 2px solid var(--color-border); border-radius: var(--radius); background: #fff; cursor: pointer; text-align: left; }
+.photo-grid button:hover, .photo-grid button:focus-visible { border-color: var(--color-accent); }
+.photo-grid button[hidden] { display: none; }
+.photo-grid img { display: block; width: 100%; aspect-ratio: 1; object-fit: contain; }
+.photo-grid span { display: block; padding: 2px 4px; font-size: 0.75rem; overflow-wrap: anywhere; }
+
 /* ---------- reports.html ---------- */
 .period { color: var(--color-muted); }
 .reports h2 { margin-top: calc(var(--space) * 2); }

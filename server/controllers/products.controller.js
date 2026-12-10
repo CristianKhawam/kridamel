@@ -1,6 +1,7 @@
 const mongoose = require('mongoose');
 const Product = require('../models/Product');
 const Category = require('../models/Category');
+const Brand = require('../models/Brand');
 const Tag = require('../models/Tag');
 
 const SORTS = {
@@ -132,7 +133,20 @@ exports.listProducts = async (req, res, next) => {
     const { currentPrice, ...withoutPrice } = filter;
     const priceOf = (direction) => Product.findOne(withoutPrice).sort({ currentPrice: direction }).select('currentPrice').lean();
 
-    const [items, total, cheapest, priciest] = await Promise.all([
+    // The brands that have something in stock with these filters, IGNORING the brand, price and stock
+    // filters, so the Brand list only offers brands of this category that can show products.
+    const brandFilter = { ...filter };
+    delete brandFilter.brand;
+    delete brandFilter.currentPrice;
+    delete brandFilter.variants;
+    // The chosen brand stays if it has products here, even sold out (a brand of another category does not).
+    brandFilter.$or = [{ 'variants.stock': { $gt: 0 } }, ...(filter.brand ? [{ brand: filter.brand }] : [])];
+    const brandsWithStock = async () => {
+      const ids = await Product.distinct('brand', brandFilter);
+      return Brand.find({ _id: { $in: ids } }).sort({ name: 1 }).select('name').lean();
+    };
+
+    const [items, total, cheapest, priciest, brands] = await Promise.all([
       Product.find(filter)
         .sort(sort)
         .skip((page - 1) * limit)
@@ -143,10 +157,11 @@ exports.listProducts = async (req, res, next) => {
       Product.countDocuments(filter),
       priceOf(1),
       priceOf(-1),
+      brandsWithStock(),
     ]);
 
     const priceRange = cheapest ? { min: cheapest.currentPrice, max: priciest.currentPrice } : null; // cents
-    res.json({ items, page, totalPages: Math.ceil(total / limit), total, priceRange });
+    res.json({ items, page, totalPages: Math.ceil(total / limit), total, priceRange, brands });
   } catch (err) {
     next(err);
   }

@@ -6,6 +6,7 @@ const adminOrders = require('../controllers/adminOrders.controller');
 const inventory = require('../controllers/inventory.controller');
 const adminProducts = require('../controllers/adminProducts.controller');
 const catalog = require('../controllers/adminCatalog.controller');
+const photos = require('../controllers/photos.controller');
 const { getReports } = require('../controllers/reports.controller');
 
 const router = express.Router();
@@ -41,6 +42,10 @@ router.delete('/tags/:id', catalog.deleteTag);
 router.get('/coupons', catalog.listCoupons);
 router.post('/coupons', catalog.saveCoupon);
 router.put('/coupons/:id', catalog.saveCoupon);
+
+// Photo library: list it, or upload a photo (the body is the image itself, not JSON).
+router.get('/photos', photos.listPhotos); // GET   /api/admin/photos
+router.post('/photos', express.raw({ type: 'image/*', limit: '1mb' }), photos.uploadPhoto); // POST  /api/admin/photos?name=
 
 router.get('/inventory', inventory.listInventory); // GET   /api/admin/inventory
 router.post('/inventory/adjustments', inventory.adjustStock); // POST  /api/admin/inventory/adjustments

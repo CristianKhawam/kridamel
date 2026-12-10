@@ -32,7 +32,7 @@
         <h2 id="brand-title">New brand</h2>
         <form id="brand-form" class="form" novalidate>
           <label>Name <input name="name" maxlength="60" required></label>
-          <label>Logo URL (optional) <input name="logoUrl"></label>
+          <label>Logo URL (optional) <input name="logoUrl" data-photo-field></label>
           <label class="choice"><input name="isActive" type="checkbox" checked> Active</label>
           <div class="form-actions">
             <button class="btn" type="submit">Save brand</button>
@@ -74,6 +74,7 @@
 
   <script src="/js/api.js"></script>
   <script src="/admin/js/layout.js"></script>
+  <script src="/admin/js/photo-picker.js"></script>
   <script src="/admin/js/brands-tags.js"></script>
 </body>
 </html>

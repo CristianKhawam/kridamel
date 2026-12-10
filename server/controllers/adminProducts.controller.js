@@ -153,6 +153,9 @@ exports.updateProduct = async (req, res, next) => {
       return existing ? { ...v, stock: existing.stock } : (({ _id, ...variant }) => variant)(v);
     });
 
+    // Demo products have photos per colour (colorImages). Once the admin changes the image list,
+    // that list is shown for every colour.
+    if (data.images.join('\n') !== product.images.join('\n')) product.colorImages = [];
     product.set(data);
     if (data.salePrice === undefined) product.salePrice = undefined; // an empty sale price removes it
     await product.save(); // save() (not updateOne) so the model's checks and currentPrice run

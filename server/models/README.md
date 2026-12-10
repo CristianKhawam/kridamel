@@ -17,6 +17,7 @@ One Mongoose model per MongoDB collection. The fields follow the database schema
 | `Transaction.js` | transactions | One record per simulated payment, approved or declined (brand + last 4 only) |
 | `InventoryAdjustment.js` | inventoryadjustments | Log of every manual stock change: change, stock after, reason, note, admin |
 | `Rating.js` | ratings | One customer's 1–5 stars for one product; unique (product, user) = one rating per customer per product. The product keeps `ratingAvg` and `ratingCount` up to date |
+| `Photo.js` | photos | Photos uploaded in the admin panel (JPG, PNG or WebP, at most 1 MB), saved in the database because Render erases uploaded files on restart. Shown at `/api/photos/<id>` |
 | `Counter.js` | counters | `nextOrderNumber()` gives ORD-10001, ORD-10002… with an atomic `$inc` |
 
 Tests: `models.test.js` checks the validation rules with `validate()`, without a database (`npm test`).
