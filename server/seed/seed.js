@@ -29,20 +29,22 @@ async function seed() {
     await Model.syncIndexes();
   }
 
-  // 2. Categories: first the 3 top-level ones, then their subcategories pointing to them.
-  const subcategoryToTop = {}; // e.g. { men: 'clothing' }, used to pick the product image
+  // 2. Categories: the 3 top-level ones, each followed by its subcategories (and theirs: Clothing › Women › Dresses).
   const subcategoryIds = {};
+  async function createSubcategories(list, parent, top) {
+    for (const [name, slug, children = []] of list) {
+      const sub = await Category.create({ name, slug, parent: parent._id, themeColor: top.themeColor, cardImageUrl: top.cardImageUrl });
+      subcategoryIds[slug] = sub._id;
+      await createSubcategories(children, sub, top);
+    }
+  }
   for (const c of data.categories) {
     const image = `/images/${c.slug}.svg`;
     const top = await Category.create({
       name: c.name, slug: c.slug, description: c.description, themeColor: c.themeColor,
       cardImageUrl: image, bannerImageUrl: image,
     });
-    for (const [name, slug] of c.subcategories) {
-      const sub = await Category.create({ name, slug, parent: top._id, themeColor: c.themeColor, cardImageUrl: image });
-      subcategoryIds[slug] = sub._id;
-      subcategoryToTop[slug] = c.slug;
-    }
+    await createSubcategories(c.subcategories, top, top);
   }
 
   // 3. Brands and tags.
@@ -51,24 +53,32 @@ async function seed() {
   const brandId = (name) => brands.find((b) => b.name === name)._id;
   const tagId = (slug) => tags.find((t) => t.slug === slug)._id;
 
-  // 4. Products.
+  // 4. Products. Photos live in public/images/products/<product slug>/<colour>-<n>.jpg (a .webp copy sits
+  //    next to each one); a product without colours uses main-<n>.jpg.
   const products = data.products.map(
-    ([name, sub, brand, price, salePrice, tagSlugs, isFeatured, soldCount, ratingAvg, variants, description]) => ({
-      name,
-      slug: slugify(name),
-      description,
-      category: subcategoryIds[sub],
-      brand: brandId(brand),
-      tags: tagSlugs.map(tagId),
-      price,
-      salePrice: salePrice || undefined,
-      images: [`/images/products/${subcategoryToTop[sub]}.jpg`], // a .webp copy sits next to it
-      variants,
-      isFeatured,
-      soldCount,
-      ratingAvg,
-      ratingCount: Math.round(soldCount / 4),
-    })
+    ([name, sub, brand, price, salePrice, tagSlugs, isFeatured, soldCount, ratingAvg, variants, photoCount, description]) => {
+      const slug = slugify(name);
+      const photosOf = (color) =>
+        Array.from({ length: photoCount }, (_, n) => `/images/products/${slug}/${slugify(color || 'main')}-${n + 1}.jpg`);
+      const colors = [...new Set(variants.map((v) => v.attributes.color).filter(Boolean))];
+      return {
+        name,
+        slug,
+        description,
+        category: subcategoryIds[sub],
+        brand: brandId(brand),
+        tags: tagSlugs.map(tagId),
+        price,
+        salePrice: salePrice || undefined,
+        images: photosOf(colors[0]), // the first colour's photos: used by cards, cart and admin list
+        colorImages: colors.map((color) => ({ color, images: photosOf(color) })),
+        variants,
+        isFeatured,
+        soldCount,
+        ratingAvg,
+        ratingCount: Math.round(soldCount / 4),
+      };
+    }
   );
   await Product.insertMany(products);
 

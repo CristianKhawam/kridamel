@@ -69,8 +69,9 @@ exports.getReports = async (req, res, next) => {
         { $lookup: { from: 'products', localField: 'items.product', foreignField: '_id', as: 'product' } },
         { $lookup: { from: 'categories', localField: 'product.category', foreignField: '_id', as: 'category' } },
         { $lookup: { from: 'categories', localField: 'category.parent', foreignField: '_id', as: 'parent' } },
-        // A subcategory counts for its parent; a top-level category counts for itself.
-        { $addFields: { categoryName: { $ifNull: [{ $first: '$parent.name' }, { $ifNull: [{ $first: '$category.name' }, 'Deleted product'] }] } } },
+        { $lookup: { from: 'categories', localField: 'parent.parent', foreignField: '_id', as: 'grandparent' } },
+        // Every product counts for its top-level category (Clothing › Women › Dresses counts for Clothing).
+        { $addFields: { categoryName: { $ifNull: [{ $first: '$grandparent.name' }, { $first: '$parent.name' }, { $first: '$category.name' }, 'Deleted product'] } } },
         { $group: { _id: '$categoryName', units: { $sum: '$items.quantity' }, revenue: { $sum: '$items.lineTotal' } } },
         { $sort: { revenue: -1 } },
       ]),

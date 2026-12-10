@@ -34,8 +34,8 @@ function showCategory(category) {
   banner.style.setProperty('--theme', category.themeColor);
   // A light colour (chosen in the admin panel) gets dark text, so the banner is always readable.
   if (category.themeColor && isLightColor(category.themeColor)) banner.style.color = '#111827';
-  // The banner image saved in the admin panel (a subcategory without one uses its parent's).
-  const bannerImage = category.bannerImageUrl || category.parent?.bannerImageUrl;
+  // The banner image saved in the admin panel (a subcategory without one uses the one above it).
+  const bannerImage = category.bannerImageUrl || category.parent?.bannerImageUrl || category.parent?.parent?.bannerImageUrl;
   if (bannerImage) banner.style.setProperty('--banner-image', `url("${bannerImage}")`);
   banner.hidden = false;
   document.getElementById('category-name').textContent = category.name;

@@ -84,11 +84,21 @@ function parseProductQuery(query) {
   };
 }
 
-// Ids of inactive categories and of the subcategories inside them: their products are hidden.
+// The given categories plus every category inside them, one level at a time
+// (Clothing → Men, Women → Men's Suits, Dresses…). `only` limits the levels below, e.g. { isActive: true }.
+async function withSubcategories(ids, only = {}) {
+  const all = [...ids];
+  let level = ids;
+  while (level.length > 0) {
+    level = await Category.find({ parent: { $in: level }, ...only }).distinct('_id');
+    all.push(...level);
+  }
+  return all;
+}
+
+// Ids of inactive categories and of everything inside them: their products are hidden.
 async function hiddenCategoryIds() {
-  const inactive = await Category.find({ isActive: false }).distinct('_id');
-  const insideInactive = await Category.find({ parent: { $in: inactive } }).distinct('_id');
-  return [...inactive, ...insideInactive];
+  return withSubcategories(await Category.find({ isActive: false }).distinct('_id'));
 }
 
 // GET /api/products
@@ -105,9 +115,8 @@ exports.listProducts = async (req, res, next) => {
       if (!category || hidden.some((id) => id.equals(category._id))) {
         return res.status(404).json({ error: 'Category not found' });
       }
-      // A top-level category also shows the products of its subcategories.
-      const children = await Category.find({ parent: category._id, isActive: true }).distinct('_id');
-      filter.category = { $in: [category._id, ...children] };
+      // A category also shows the products of its (active) subcategories, at every level.
+      filter.category = { $in: await withSubcategories([category._id], { isActive: true }) };
     } else {
       filter.category = { $nin: hidden };
     }

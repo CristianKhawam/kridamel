@@ -53,20 +53,25 @@ const others = (doc) => (doc ? { _id: { $ne: doc._id } } : {});
 // GET /api/admin/categories   – all of them, inactive too
 exports.listCategories = async (req, res, next) => {
   try {
-    res.json(await Category.find().sort({ _id: 1 }).populate('parent', 'name').lean());
+    res.json(await Category.find().sort({ _id: 1 }).populate({ path: 'parent', select: 'name parent', populate: { path: 'parent', select: 'name' } }).lean());
   } catch (err) {
     next(err);
   }
 };
 
 exports.saveCategory = saveHandler(Category, categoryInput, 'category', async (data, doc) => {
-  // Only two levels: a parent must be a top-level category, and a category with subcategories stays top-level.
+  // At most three levels: Clothing › Women › Dresses. The category, the ones above it and the ones
+  // below it must fit (this also stops a category from going inside its own subcategory).
   if (data.parent) {
     if (doc && doc._id.equals(data.parent)) return invalid('parent', 'cannot be the category itself');
-    const parent = await Category.findById(data.parent).lean();
+    const parent = await Category.findById(data.parent).populate('parent', 'parent').lean();
     if (!parent) return invalid('parent', 'does not exist');
-    if (parent.parent) return invalid('parent', 'must be a top-level category');
-    if (doc && (await Category.exists({ parent: doc._id }))) return invalid('parent', 'this category has subcategories, so it must stay top-level');
+    const levelsAbove = parent.parent ? (parent.parent.parent ? 3 : 2) : 1;
+    const children = doc ? await Category.find({ parent: doc._id }).distinct('_id') : [];
+    const levelsBelow = children.length === 0 ? 0 : (await Category.exists({ parent: { $in: children } })) ? 2 : 1;
+    if (levelsAbove + 1 + levelsBelow > 3) {
+      return invalid('parent', 'categories can only be three levels deep (for example Clothing › Women › Dresses)');
+    }
   }
   // The same name twice under the same parent is rejected ("Accessories" can exist in Clothing AND Electronics).
   if (await Category.exists({ ...others(doc), parent: data.parent, name: sameText(data.name) })) {

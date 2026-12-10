@@ -23,7 +23,7 @@ document.getElementById('site-footer').innerHTML = `
     <a href="https://github.com/dima-hadla" target="_blank" rel="noopener">Dima Hadla</a> &amp;
     <a href="https://github.com/ArnaudArmel" target="_blank" rel="noopener">Arnaud Armel</a>
     · <a href="https://github.com/CristianKhawam/kridamel" target="_blank" rel="noopener">Source code on GitHub</a></p>
-  <p>Images: simple placeholder drawings made with AI for this project.</p>
+  <p>Category images: simple placeholder drawings made with AI. Product photos: from our project catalog, with real brand names and logos replaced.</p>
   <p class="footer-note">School project for SODV1251 – Bow Valley College. KRIDAMEL is not a real store:
     products, brands and prices are fictitious and no real payments are made.</p>`;
 

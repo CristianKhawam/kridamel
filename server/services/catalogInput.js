@@ -41,7 +41,7 @@ function checker() {
   };
 }
 
-// Category: top-level (parent = null) or a subcategory of a top-level category.
+// Category: top-level (parent = null) or inside another category (the levels are checked in adminCatalog.controller.js).
 function categoryInput(body) {
   const b = body || {};
   const c = checker();

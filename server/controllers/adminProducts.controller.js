@@ -42,7 +42,7 @@ exports.listProducts = async (req, res, next) => {
 exports.formOptions = async (req, res, next) => {
   try {
     const [categories, brands, tags] = await Promise.all([
-      Category.find().sort({ _id: 1 }).select('name parent isActive').populate('parent', 'name').lean(),
+      Category.find().sort({ _id: 1 }).select('name parent isActive').populate({ path: 'parent', select: 'name parent', populate: { path: 'parent', select: 'name' } }).lean(),
       Brand.find().sort({ name: 1 }).select('name isActive').lean(),
       Tag.find().sort({ name: 1 }).lean(),
     ]);

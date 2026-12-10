@@ -109,12 +109,13 @@ function fillForm(product) {
   renumberVariants();
 }
 
-// Category, brand and tag lists. Subcategories show their parent: "Clothing › Men".
+// Category, brand and tag lists. Subcategories show the categories above them: "Clothing › Men › Suits".
 function fillOptions({ categories, brands, tags }) {
   const el = form.elements;
   el.category.add(new Option('Choose…', ''));
   for (const c of categories) {
-    const text = (c.parent ? `${c.parent.name} › ${c.name}` : c.name) + (c.isActive ? '' : ' (inactive)');
+    const path = [c.parent?.parent?.name, c.parent?.name, c.name].filter(Boolean).join(' › ');
+    const text = path + (c.isActive ? '' : ' (inactive)');
     el.category.add(new Option(text, c._id));
   }
   el.brand.add(new Option('Choose…', ''));
